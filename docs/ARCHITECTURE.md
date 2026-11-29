@@ -1,0 +1,30 @@
+# Архитектура v0.1
+## Принципы
+Модульный монолит Unity, чистое C# ядро без Unity API; Assembly Definitions фиксируют зависимости. UI и рендеринг — проекции мира, не источник истины. Модули имеют собственное состояние, публичные контракты и тесты; циклы запрещены. Не использовать динамическую загрузку исполняемого кода из контентных пакетов.
+## Слои
+Core.Contracts: идентификаторы, команды, события, ошибки, версии.
+Core.World: сущности, компоненты, транзакции, пространственный индекс.
+Modules: Construction, Terrain, Interior, Placement, Inventory, Economy, Shop, Quests, Environment.
+Infrastructure: persistence, migrations, Addressables, localization, optional cloud.
+Presentation: UI, camera, input, geometry adapters, audio.
+Editor: item/catalog/blueprint/material/quest editors, validators, thumbnails.
+## Расширение
+1. Новый товар существующего типа: definition + assets + localization; без изменения кода.
+2. Новая комбинация компонентов: конфигурация и валидатор.
+3. Новая механика: модуль с кодом, контрактами, миграцией, тестами.
+4. Новая подсистема: отдельный bounded context с версионированными контрактами.
+Манифест модуля содержит ID, версию, зависимости и диапазоны совместимости, регистрацию команд, правил, компонентов, сериализаторов, UI-инструментов. Загрузка в топологическом порядке; цикл/конфликт ID блокирует активацию. Отсутствующие необязательные модули сохраняют неизвестные данные, отключая опасное редактирование затронутых сущностей.
+## Модель
+World -> Property -> Land, Building, Landscape; Building -> Levels, StructuralElements, Openings; Rooms, surfaces, meshes and navigation derived from authoritative geometry. EntityId стабилен; DefinitionId отделён от экземпляра. Компоненты: Transform, Placement, Collision, Attachment, Surface, Material, Interaction, Storage, Lighting, Electrical, Water, Growth, Durability, Ownership, Value, Upgrade. Новые типы через registry. Версия каждого сериализуемого компонента.
+## Команды и события
+Preview строит план изменений без побочных эффектов. Commit проверяет revision, правила, баланс и инвентарь повторно; мир, баланс, история и состояние меняются атомарно. События публикуются после успешного commit. Критические проверки синхронны; проекции обновляются событиями. Undo/redo через обратимые изменения с проверкой зависимостей; исключить дублирование наград и валюты. При ошибке сохраняется прежнее состояние.
+## Контент
+Пакет содержит ID/version/dependencies, schemaVersion, definitions, asset references, locales, hashes. Проверка схемы, ссылок, размеров, коллизий, бюджетов, лицензий. Новые механики поставляются обновлением приложения. Существующие ID не переиспользуются. Недоступный ассет заменяется безопасным placeholder без потери экземпляра.
+## Сохранения
+Versioned snapshots, atomic replacement, backup, checksum, migration chain. Миграция выполняется над копией, проверяется до замены. Неизвестные компоненты сохраняются в исходном виде. Cloud sync позже: revision conflicts, explicit conflict handling; premium entitlements server authoritative. Локальная игра не обещает полной защиты от модификации файлов.
+## Экономика
+Целочисленные денежные единицы, уникальные transaction IDs, атомарность покупок и строительства; creative mode отделён от progression. Магазин использует определения, а не классы предметов. Продажа, возвраты, перенос на склад и undo требуют отдельных правил.
+## Производительность
+Dirty-region rebuild, spatial chunks, LOD, instancing, visibility, async assets, централизованные simulation ticks. Бюджеты FPS/RAM/размеров определяются на реальных целевых устройствах.
+## Контроль архитектуры
+Тест добавить новый диван без кода; новый компонент полива без изменений ядра; новый тип лестницы без переписывания сохранений; загрузить старый дом с отсутствующим пакетом; отклонённая транзакция оставляет мир и баланс неизменными. Контракты предварительные, требуют прототипирования.
