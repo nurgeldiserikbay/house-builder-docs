@@ -24,7 +24,7 @@ Android device matrix, security, crash/upgrade tests, memory/thermal benchmarks,
 ## R7 — Construction expansion
 Multi-level UI, stairs, balconies, more roof types, plot expansion, several buildings, terrain sculpting, blueprint library. Each feature independently gated by geometry/support tests and migration compatibility. Old worlds continue functioning without activation of new features.
 ## R8 — Functional and living home
-Module sequence: Lighting/utility ports -> Electricity -> Water/Heating -> Gardening -> interactions/navigation -> pets/personages -> crafting/production. Order revised according to actual dependencies. No forced migration turning decorative objects into resource consumers without explicit policy.
+Module sequence: расширение базового Lighting и utility ports -> Electricity -> Water/Heating -> Gardening -> interactions/navigation -> pets/personages -> crafting/production. Order revised according to actual dependencies. No forced migration turning decorative objects into resource consumers without explicit policy.
 ## R9 — Content delivery and business
 Signed downloadable packs, optional monetization, additional properties, rental/contracts/business. Remote delivery and real purchases need SEC controls, platform policy review, server entitlement model and testing before enabling.
 ## R10 — Online/social

@@ -14,7 +14,7 @@
 | Slab | Level | polygon, holes, thicknessMm |
 | Roof | Building | footprint, parameters, definitionRef |
 | Object | Property | definitionRef, levelId optional, attachment, components |
-| RoomMetadata | Level | regionAnchor, label, usage, finishes |
+| RoomMetadata | Level | regionAnchor, label, usage, finishRefs |
 | TerrainChunk | Property | chunkCoord, elevationSamples, materialLayers |
 | InventoryEntry | Inventory | definitionRef, instanceId optional, quantity, state |
 Ссылки на владельцев обязательны; индексы детей производные. Все изменения через команды, прямой записи из UI нет. Один объект находится либо в мире, либо в инвентаре; перемещение сохраняет ID. Стек только для взаимозаменяемых экземпляров без индивидуального состояния.
