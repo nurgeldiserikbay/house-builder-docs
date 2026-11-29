@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:house-builder:component-envelope:1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "typeId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+      "maxLength": 128
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "typeId",
+    "schemaVersion",
+    "payload"
+  ]
+}
