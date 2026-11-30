@@ -30,3 +30,12 @@ owner_rows=re.findall(r"^\|\s*((?:FR|NFR)-\d+)\s*\|\s*[ML]\s*\|[^|]+\|\s*planned
 assert len(owner_rows)==47 and len({r[0] for r in owner_rows})==47
 assert all(r[1].strip() and r[2].strip() for r in owner_rows)
 print("47 workstream and implementation gate assignments checked")
+
+# Keep requirement and matrix scenario sets identical, including scope.
+canonical={rid:(scope,set(re.findall(r"\b[A-Z]+-T\d{2}\b",cell))) for rid,scope,cell in rows}
+for rid,scope,cell in re.findall(r"^\|\s*(FR-\d+)\s*\|\s*([ML])\s*\|[^|]+\|\s*([^|]+)\|",req,re.M):
+    assert canonical[rid]==(scope,set(re.findall(r"\b[A-Z]+-T\d{2}\b",cell))),rid
+for rid,cell in re.findall(r"^(NFR-\d+):[^\n]*?Проверка: ([^\n]+)",req,re.M):
+    assert canonical[rid]==("M",set(re.findall(r"\b[A-Z]+-T\d{2}\b",cell))),rid
+assert len(re.findall(r"^NFR-\d+:[^\n]*?Проверка:",req,re.M))==7
+print("Requirement and traceability scenario sets synchronized")

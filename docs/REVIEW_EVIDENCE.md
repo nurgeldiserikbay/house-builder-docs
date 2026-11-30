@@ -81,3 +81,6 @@ REV-H03: 19 synthetic security vectors and docs workflow timeout.
 REV-H04: accountable workstreams and implementation gates for all 47 requirements.
 REV-H05: runtime evidence rules, negative tests and release gates.
 Открыто: measured quotas on low device, runtime streaming parser, real APK permissions/network review, signing/dependency pinning, named owners, real fault/fuzz tests, legal/privacy review before online features. Баллы остаются 2/3 до evidence. Следующий проход I — final cross-document reconciliation and handoff.
+
+## Проход I — final cross-document reconciliation
+Baseline 7c6fc498f81176d14863d26751e6374dfc94e9d7; CI https://github.com/nurgeldiserikbay/house-builder-docs/actions/runs/46360673886 success. Синхронизированы наборы test IDs REQUIREMENTS/TRACEABILITY; remote-only CAT-T07/08 перенесены в FR-27; добавлен контроль идентичности наборов. Созданы HANDOFF и OPEN_DECISIONS, обновлены CLAUDE и delivery gates. Все девять текстовых проходов завершены; исходный строгий score 40/60 сохранён до принятия критериев и evidence. Новый CI pending. Не утверждается отсутствие всех возможных противоречий, реализация или production readiness.

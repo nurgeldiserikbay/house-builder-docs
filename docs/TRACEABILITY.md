@@ -1,54 +1,54 @@
 # Матрица трассировки — v1.0 draft
-Baseline: 6246ca6d2863b8d7aaa4122d5450aa2c4e3e7341. M — MVP, L — будущие релизы. Все сценарии planned; таблица автоматически извлечена из REQUIREMENTS и дополнена указанными проверками. Наличие ID не доказывает достаточность теста. Проверка существования всех ссылок выполняется отдельным проходом.
+Reviewed baseline: 7c6fc498f81176d14863d26751e6374dfc94e9d7. M — MVP, L — будущие релизы. Все сценарии planned; таблица автоматически извлечена из REQUIREMENTS и дополнена указанными проверками. Наличие ID не доказывает достаточность теста. Проверка существования всех ссылок выполняется отдельным проходом.
 
 | Требование | Scope | Сценарии | Статус | Workstream | Implementation gate |
 |---|---|---|---|---|---|
 | FR-01 | M | GDD-T01, GDD-T04, GDD-T13 | planned | Product | IMP-24/26 |
 | FR-02 | M | GDD-T03, GDD-T12, ECO-T12 | planned | Product | IMP-24/26 |
 | FR-03 | M | GDD-T02 | planned | Product | IMP-24/26 |
-| FR-04 | M | GEO-T01, GEO-T02 | planned | Construction | IMP-13–20 |
+| FR-04 | M | GEO-T01, GEO-T02, GEO-T16 | planned | Construction | IMP-13–20 |
 | FR-05 | M | GEO-T03, GEO-T04, GEO-T05 | planned | Construction | IMP-13–20 |
-| FR-06 | M | GEO-T06, GEO-T07 | planned | Construction | IMP-13–20 |
-| FR-07 | M | GEO-T08, GEO-T09 | planned | Construction | IMP-13–20 |
-| FR-08 | M | STR-T01, GEO-T10, GEO-T12 | planned | Construction | IMP-13–20 |
+| FR-06 | M | GEO-T06, GEO-T07, GEO-T17 | planned | Construction | IMP-13–20 |
+| FR-07 | M | GEO-T08, GEO-T09, GEO-T18 | planned | Construction | IMP-13–20 |
+| FR-08 | M | STR-T01, GEO-T10, GEO-T12, GEO-T19, GEO-T20, STR-T13 | planned | Construction | IMP-13–20 |
 | FR-09 | M | STR-T07, STR-T08, PL-T04, UX-T07 | planned | Construction | IMP-13–20 |
-| FR-10 | M | STR-T03, STR-T04, STR-T10 | planned | Construction | IMP-13–20 |
+| FR-10 | M | STR-T03, STR-T04, STR-T10, STR-T11, STR-T12 | planned | Construction | IMP-13–20 |
 | FR-11 | L | STR-T05, STR-T06, STR-T09 | planned | Construction expansion | R7 |
-| FR-12 | M | MAT-T01, MAT-T09, MAT-T10 | planned | Renovation | IMP-21 |
-| FR-13 | M | MAT-T03, MAT-T04, MAT-T07, MAT-T11 | planned | Renovation | IMP-21 |
+| FR-12 | M | MAT-T01, MAT-T09, MAT-T10, MAT-T15 | planned | Renovation | IMP-21 |
+| FR-13 | M | MAT-T03, MAT-T04, MAT-T07, MAT-T11, MAT-T13, MAT-T14 | planned | Renovation | IMP-21 |
 | FR-14 | M | MAT-T02, MAT-T05, MAT-T06 | planned | Renovation | IMP-21 |
-| FR-15 | M | PL-T01, PL-T02, PL-T14 | planned | Placement | IMP-22 |
-| FR-16 | M | PL-T03, PL-T04, PL-T05, PL-T06 | planned | Placement | IMP-22 |
+| FR-15 | M | PL-T01, PL-T02, PL-T14, PL-T16, PL-T17 | planned | Placement | IMP-22 |
+| FR-16 | M | PL-T03, PL-T04, PL-T05, PL-T06, PL-T18, PL-T19 | planned | Placement | IMP-22 |
 | FR-17 | M | PL-T07, PL-T08 | planned | Placement | IMP-22 |
-| FR-18 | M | ECO-T01, ECO-T06, ECO-T10, ECO-T11 | planned | Economy | IMP-23/25 |
+| FR-18 | M | ECO-T01, ECO-T06, ECO-T10, ECO-T11, ECO-T24, ECO-T25 | planned | Economy | IMP-23/25 |
 | FR-19 | M | ECO-T18, ECO-T19, ECO-T21 | planned | Economy | IMP-23/25 |
-| FR-20 | M | ECO-T02, ECO-T03, ECO-T04, ECO-T05 | planned | Economy | IMP-23/25 |
+| FR-20 | M | ECO-T02, ECO-T03, ECO-T04, ECO-T05, ECO-T23, TX-T09, TX-T10 | planned | Economy | IMP-23/25 |
 | FR-21 | M | ECO-T08, ECO-T09 | planned | Economy | IMP-23/25 |
-| FR-22 | M | ECO-T13, ECO-T15, ECO-T16, ECO-T22, GDD-T14 | planned | Economy | IMP-23/25 |
-| FR-23 | M | LAND-T01, LAND-T02, LAND-T09, LAND-T10 | planned | Terrain | IMP-27 |
-| FR-24 | L | LAND-T03, LAND-T04, LAND-T05, LAND-T06, LAND-T07, LAND-T08, LAND-T13, LAND-T14, FUT-T04 | planned | Terrain expansion | R7 |
-| FR-25 | M | CAT-T01, CAT-T02 | planned | Catalog | IMP-11/27 |
-| FR-26 | M | CAT-T04, CAT-T05, CAT-T06, CAT-T07, CAT-T08, CAT-T13, CAT-T16, CAT-T17 | planned | Catalog | IMP-11/27 |
-| FR-27 | L | CAT-T03, CAT-T09 | planned | Remote content | R9 |
-| FR-28 | M | SAVE-T01, SAVE-T02, SAVE-T18 | planned | Persistence | IMP-12/32 |
+| FR-22 | M | ECO-T13, ECO-T15, ECO-T16, ECO-T22, GDD-T14, ECO-T26, ECO-T27, UX-T19 | planned | Economy | IMP-23/25 |
+| FR-23 | M | LAND-T01, LAND-T02, LAND-T09, LAND-T10, LAND-T16, LAND-T17, LAND-T18 | planned | Terrain | IMP-27 |
+| FR-24 | L | LAND-T03, LAND-T04, LAND-T05, LAND-T06, LAND-T07, LAND-T08, LAND-T13, LAND-T14, FUT-T04, LAND-T19 | planned | Terrain expansion | R7 |
+| FR-25 | M | CAT-T01, CAT-T02, CAT-T18, CAT-T19 | planned | Catalog | IMP-11/27 |
+| FR-26 | M | CAT-T04, CAT-T05, CAT-T06, CAT-T13, CAT-T16, CAT-T17, CAT-T20 | planned | Catalog | IMP-11/27 |
+| FR-27 | L | CAT-T03, CAT-T07, CAT-T08, CAT-T09 | planned | Remote content | R9 |
+| FR-28 | M | SAVE-T01, SAVE-T02, SAVE-T18, HIST-T06 | planned | Persistence | IMP-12/32 |
 | FR-29 | M | SAVE-T03, SAVE-T04, SAVE-T05, SAVE-T06, SAVE-T07, SAVE-T21, SAVE-T22, SAVE-T23 | planned | Persistence | IMP-12/32 |
-| FR-30 | M | SAVE-T08, SAVE-T09, SAVE-T10, SAVE-T11, SAVE-T12 | planned | Persistence | IMP-12/32 |
+| FR-30 | M | SAVE-T08, SAVE-T09, SAVE-T10, SAVE-T11, SAVE-T12, SAVE-T24, MIG-T05, MIG-T06, MIG-T07 | planned | Persistence | IMP-12/32 |
 | FR-31 | M | SAVE-T14, SAVE-T15, SAVE-T25, SAVE-T26 | planned | Persistence | IMP-12/32 |
 | FR-32 | L | SAVE-T16, FUT-T03 | planned | Online | R10 |
 | FR-33 | M | UX-T01, UX-T02, UX-T03, UX-T04, UX-T05, UX-T06, UX-T17, UX-T18, UX-T22 | planned | Presentation | IMP-19/28 |
 | FR-34 | M | GDD-T09, UX-T12, PERF-T12, GDD-T11, UX-T21 | planned | Presentation | IMP-19/28 |
 | FR-35 | L | FUT-T01 | planned | Life simulation | R8 |
-| FR-36 | M | GDD-T07, GDD-T15 | planned | Product | IMP-24/26 |
-| FR-37 | M | MOD-T02, MOD-T03, MOD-T09 | planned | Modules | IMP-10/33 |
-| FR-38 | M | MOD-T04, MOD-T05 | planned | Modules | IMP-10/33 |
+| FR-36 | M | GDD-T07, GDD-T15, SEC-T10, SEC-T19 | planned | Product | IMP-24/26 |
+| FR-37 | M | MOD-T02, MOD-T03, MOD-T09, MOD-T11, MOD-T12, MOD-T13, EX-T02 | planned | Modules | IMP-10/33 |
+| FR-38 | M | MOD-T04, MOD-T05, EX-T05, EX-T06 | planned | Modules | IMP-10/33 |
 | FR-39 | L | FUT-T02 | planned | Future mechanics | R8–R9 |
 | FR-40 | M | UX-T13, CAT-T14 | planned | Localization | IMP-29 |
-| NFR-01 | M | WM-T10 | planned | Core | IMP-08 |
-| NFR-02 | M | TX-T01, TX-T02, TX-T03, TX-T04, TX-T05, TX-T06, TX-T07, TX-T08 | planned | Transactions | IMP-09 |
+| NFR-01 | M | WM-T10, WM-T11, WM-T12, WM-T13 | planned | Core | IMP-08 |
+| NFR-02 | M | TX-T01, TX-T02, TX-T03, TX-T04, TX-T05, TX-T06, TX-T07, TX-T08, TX-T09, TX-T10, TX-T11, TX-T12, TX-T13, TX-T14 | planned | Transactions | IMP-09 |
 | NFR-03 | M | MOD-T10 | planned | Architecture | IMP-10 |
-| NFR-04 | M | CAT-T17, SAVE-T14, SEC-T01, SEC-T02, SEC-T03, SEC-T16, SEC-T17, SEC-T18, SEC-T20 | planned | Security | IMP-31 |
+| NFR-04 | M | CAT-T17, SAVE-T14, SEC-T01, SEC-T02, SEC-T03, SEC-T16, SEC-T17, SEC-T18, SEC-T20, SEC-T09, SEC-T14, SEC-T15, SEC-T21 | planned | Security | IMP-31 |
 | NFR-05 | M | PERF-T01, PERF-T03, PERF-T04, PERF-T11, PERF-T16, PERF-T17, PERF-T18, PERF-T19 | planned | Performance | IMP-30 |
-| NFR-06 | M | UX-T08, UX-T13, UX-T14 | planned | Presentation | IMP-29 |
+| NFR-06 | M | UX-T08, UX-T13, UX-T14, UX-T16 | planned | Presentation | IMP-29 |
 | NFR-07 | M | DOC-T01 | planned | QA/release | IMP-34/35 |
 
 ## Дополнительные критерии

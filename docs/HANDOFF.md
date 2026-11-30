@@ -1,0 +1,16 @@
+# House Builder — пакет передачи в реализацию
+Reviewed baseline: 7c6fc498f81176d14863d26751e6374dfc94e9d7. Verified docs CI: https://github.com/nurgeldiserikbay/house-builder-docs/actions/runs/46360673886 .
+## Статус
+Текстовый аудит A–I выполнен; это не утверждение production readiness. 20/20 пакетов специфицированы; строгая исходная шкала MASTER_CHECKLIST сохраняет 40/60 до принятия критериев и evidence. 35 implementation tasks remain planned, 0 completed. 
+## Старт Claude
+1. Получить отдельный implementation repository от владельца. Не писать Unity проект в docs repository.
+2. Pin текущий проверенный docs SHA; читать CLAUDE.md, REQUIREMENTS, TRACEABILITY, OPEN_DECISIONS и IMPLEMENTATION_CHECKLIST.
+3. Начать IMP-01: минимальный pure C# geometry prototype с exact predicates и topology fixtures; проверить T/X, fractional intersection, nested rooms и open chains. Сравнить реальный алгоритм с ожидаемыми результатами, зафиксировать ограничения и ADR.
+4. IMP-02 registry/codec IL2CPP, IMP-03 durable storage Android, IMP-04 mesh/collider/input, IMP-05 asset/device baseline, IMP-06 economy simulation. Разрешать зависимости по ROADMAP; не масштабировать контент до S1–S5.
+5. По результатам S1–S6 принять или пересмотреть ADR, обновить спецификацию и только затем закрывать R1. Далее core, building vertical slice, design/economy, polish, release.
+## Evidence summary
+Last verified baseline: 20 schemas, 46 schema fixtures, 22 geometry fixtures, 6 save integrity vectors, 9 recovery selection cases, 7 metric cases, 19 security vectors; 47 requirements with workstreams and gates. All are docs/reference checks, not C# tests or real device measurements. New handoff commit requires its own CI.
+## Do not infer
+Нет утверждённых цен, art style, exact Unity version, target device list, measured FPS, production geometry or storage guarantees. Не обещать сроки, не отмечать IMP done без тестов. Новые механики R7–R10 не входят в MVP.
+## Handoff decision
+Документация достаточна для начала ограниченных исследовательских прототипов после выбора implementation repo; не утверждена для полного production rollout. OPEN_DECISIONS is the consolidated blocking register.

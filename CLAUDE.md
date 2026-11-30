@@ -2,6 +2,7 @@
 ## Цель
 Разработать расширяемую мобильную 3D-игру строительства и обустройства дома. Этот репозиторий содержит спецификации и проверяемые fixtures, а не Unity-проект. Не создавать игровой код в docs-репозитории без явного решения владельца о структуре репозиториев. Получить/использовать предоставленный implementation repo и закрепить SHA документации.
 ## Источники и приоритет
+Сначала [HANDOFF](docs/HANDOFF.md) и [OPEN_DECISIONS](docs/OPEN_DECISIONS.md). Все открытые решения закрывать в соответствующем gate, не угадывать фактические результаты.
 1. REQUIREMENTS.md — обязательный scope M, L только позднее.
 2. WORLD_MODEL, ARCHITECTURE, MODULE_SYSTEM, GEOMETRY_ENGINE, STRUCTURE_RULES, TRANSACTION_MODEL, SAVE_SYSTEM — доменные правила.
 3. DATA_CONTRACTS, CORE_INTERFACES, GAMEPLAY_CONTRACTS, HISTORY_AND_MIGRATIONS, schemas/ — проектные транспортные и программные контракты.
@@ -27,6 +28,9 @@ python -m pip install -r tools/requirements-contracts.txt
 python tools/validate_contracts.py
 python tools/validate_geometry_fixtures.py
 python tools/validate_traceability.py
+python tools/validate_recovery_fixtures.py
+python tools/validate_performance_fixtures.py
+python tools/validate_security_fixtures.py
 Затем соответствующие C#/Unity тесты в implementation repo. Не выдавать reference checker за production geometry.
 ## Отчёт каждой итерации
 Указать задачу IMP-ID, затронутые файлы, commit/PR, тестовые команды и фактические результаты, риски/блокеры, следующий пункт. Процент реализации считать отдельно от документации. При отсутствии Unity/device/license явно отметить blocked; не подделывать evidence. Не хранить credentials, signing keys или реальные пользовательские сохранения в Git.
