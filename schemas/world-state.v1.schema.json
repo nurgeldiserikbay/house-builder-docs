@@ -305,13 +305,18 @@
               "wallets",
               "moduleStates"
             ]
+          },
+          "orderRevision": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,19})$"
           }
         },
         "required": [
           "orderId",
           "templateRef",
           "status",
-          "scene"
+          "scene",
+          "orderRevision"
         ]
       },
       "maxItems": 1000,
@@ -320,7 +325,7 @@
     "questStates": {
       "type": "array",
       "items": {
-        "type": "object"
+        "$ref": "urn:house-builder:quest-state:1"
       },
       "maxItems": 10000,
       "minItems": 0
@@ -398,7 +403,7 @@
     "ledger": {
       "type": "array",
       "items": {
-        "type": "object"
+        "$ref": "urn:house-builder:ledger-entry:1"
       },
       "maxItems": 100000,
       "minItems": 0

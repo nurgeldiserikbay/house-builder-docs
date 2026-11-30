@@ -1,0 +1,11 @@
+{
+  "entryId": "00000000-0000-4000-8000-000000000023",
+  "transactionId": "00000000-0000-4000-8000-000000000024",
+  "commandId": "00000000-0000-4000-8000-000000000020",
+  "accountId": "00000000-0000-4000-8000-000000000025",
+  "currencyId": "game.currency.coins",
+  "delta": -80,
+  "reasonId": "game.shop.purchase",
+  "ruleVersion": 1,
+  "revision": "1"
+}

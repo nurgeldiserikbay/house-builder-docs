@@ -1,0 +1,15 @@
+{
+  "commandId": "00000000-0000-4000-8000-000000000020",
+  "actorId": "00000000-0000-4000-8000-000000000021",
+  "typeId": "game.shop.purchase_to_inventory",
+  "payloadVersion": 1,
+  "expectedRevision": "0",
+  "issuedRevision": "0",
+  "payload": {
+    "definitionRef": {
+      "id": "game.base.furniture.chair",
+      "version": 1
+    },
+    "quantity": "-1"
+  }
+}

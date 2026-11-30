@@ -1,0 +1,1000 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:house-builder:gameplay-command:1",
+  "allOf": [
+    {
+      "$ref": "urn:house-builder:command-envelope:1"
+    },
+    {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.shop.purchase_to_inventory"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "definitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+                      "maxLength": 128
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version"
+                  ]
+                },
+                "quantity": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                },
+                "variantId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              },
+              "required": [
+                "definitionRef",
+                "quantity"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.shop.purchase_and_place"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "definitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+                      "maxLength": 128
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version"
+                  ]
+                },
+                "placement": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "propertyId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                    },
+                    "levelId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                    },
+                    "position": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "xMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        },
+                        "yMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        },
+                        "zMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        }
+                      },
+                      "required": [
+                        "xMm",
+                        "yMm",
+                        "zMm"
+                      ]
+                    },
+                    "rotation": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "scale": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 100
+                    },
+                    "attachment": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "providerEntityId": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                        },
+                        "semanticSurfaceKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "localAnchor": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "xMm": {
+                              "type": "string",
+                              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                            },
+                            "yMm": {
+                              "type": "string",
+                              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                            },
+                            "zMm": {
+                              "type": "string",
+                              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                            }
+                          },
+                          "required": [
+                            "xMm",
+                            "yMm",
+                            "zMm"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "providerEntityId",
+                        "semanticSurfaceKey",
+                        "localAnchor"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "propertyId",
+                    "position",
+                    "rotation",
+                    "scale"
+                  ]
+                },
+                "variantId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              },
+              "required": [
+                "definitionRef",
+                "placement"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.inventory.place_owned"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "entryId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "placement": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "propertyId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                    },
+                    "levelId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                    },
+                    "position": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "xMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        },
+                        "yMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        },
+                        "zMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        }
+                      },
+                      "required": [
+                        "xMm",
+                        "yMm",
+                        "zMm"
+                      ]
+                    },
+                    "rotation": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "scale": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 100
+                    },
+                    "attachment": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "providerEntityId": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                        },
+                        "semanticSurfaceKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "localAnchor": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "xMm": {
+                              "type": "string",
+                              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                            },
+                            "yMm": {
+                              "type": "string",
+                              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                            },
+                            "zMm": {
+                              "type": "string",
+                              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                            }
+                          },
+                          "required": [
+                            "xMm",
+                            "yMm",
+                            "zMm"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "providerEntityId",
+                        "semanticSurfaceKey",
+                        "localAnchor"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "propertyId",
+                    "position",
+                    "rotation",
+                    "scale"
+                  ]
+                }
+              },
+              "required": [
+                "entryId",
+                "placement"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.inventory.return"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "entityId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "includeAttached": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "entityId",
+                "includeAttached"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.inventory.sell"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "entryId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "quantity": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                }
+              },
+              "required": [
+                "entryId",
+                "quantity"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.placement.move"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "entityId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "placement": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "propertyId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                    },
+                    "levelId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                    },
+                    "position": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "xMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        },
+                        "yMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        },
+                        "zMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        }
+                      },
+                      "required": [
+                        "xMm",
+                        "yMm",
+                        "zMm"
+                      ]
+                    },
+                    "rotation": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "scale": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 100
+                    },
+                    "attachment": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "providerEntityId": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                        },
+                        "semanticSurfaceKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "localAnchor": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "xMm": {
+                              "type": "string",
+                              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                            },
+                            "yMm": {
+                              "type": "string",
+                              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                            },
+                            "zMm": {
+                              "type": "string",
+                              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                            }
+                          },
+                          "required": [
+                            "xMm",
+                            "yMm",
+                            "zMm"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "providerEntityId",
+                        "semanticSurfaceKey",
+                        "localAnchor"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "propertyId",
+                    "position",
+                    "rotation",
+                    "scale"
+                  ]
+                }
+              },
+              "required": [
+                "entityId",
+                "placement"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.placement.duplicate"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "entityId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "placement": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "propertyId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                    },
+                    "levelId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                    },
+                    "position": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "xMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        },
+                        "yMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        },
+                        "zMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        }
+                      },
+                      "required": [
+                        "xMm",
+                        "yMm",
+                        "zMm"
+                      ]
+                    },
+                    "rotation": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "scale": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 100
+                    },
+                    "attachment": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "providerEntityId": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                        },
+                        "semanticSurfaceKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "localAnchor": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "xMm": {
+                              "type": "string",
+                              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                            },
+                            "yMm": {
+                              "type": "string",
+                              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                            },
+                            "zMm": {
+                              "type": "string",
+                              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                            }
+                          },
+                          "required": [
+                            "xMm",
+                            "yMm",
+                            "zMm"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "providerEntityId",
+                        "semanticSurfaceKey",
+                        "localAnchor"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "propertyId",
+                    "position",
+                    "rotation",
+                    "scale"
+                  ]
+                },
+                "includeAttached": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "entityId",
+                "placement",
+                "includeAttached"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.renovation.apply_finish"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "surfaceRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "providerEntityId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                    },
+                    "semanticSurfaceKey": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "localAnchor": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "xMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        },
+                        "yMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        },
+                        "zMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        }
+                      },
+                      "required": [
+                        "xMm",
+                        "yMm",
+                        "zMm"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "providerEntityId",
+                    "semanticSurfaceKey",
+                    "localAnchor"
+                  ]
+                },
+                "materialDefinitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+                      "maxLength": 128
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version"
+                  ]
+                },
+                "tint": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}$"
+                },
+                "rotationDegrees": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 359
+                }
+              },
+              "required": [
+                "surfaceRef",
+                "materialDefinitionRef",
+                "tint",
+                "rotationDegrees"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.renovation.apply_room_finish"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "roomId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "materialDefinitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+                      "maxLength": 128
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version"
+                  ]
+                },
+                "tint": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}$"
+                },
+                "surfaceTags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "maxItems": 16,
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "roomId",
+                "materialDefinitionRef",
+                "tint",
+                "surfaceTags"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.renovation.remove_finish"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "finishId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                }
+              },
+              "required": [
+                "finishId"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.quest.claim"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "questInstanceId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                }
+              },
+              "required": [
+                "questInstanceId"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.order.submit"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "orderId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "expectedOrderRevision": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                }
+              },
+              "required": [
+                "orderId",
+                "expectedOrderRevision"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.history.undo"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "historyEntryId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                }
+              },
+              "required": [
+                "historyEntryId"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.history.redo"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "historyEntryId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                }
+              },
+              "required": [
+                "historyEntryId"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

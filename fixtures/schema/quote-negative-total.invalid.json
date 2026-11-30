@@ -1,0 +1,16 @@
+{
+  "quoteId": "00000000-0000-4000-8000-000000000022",
+  "commandPayloadHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "expectedRevision": "0",
+  "currencyId": "game.currency.coins",
+  "catalogLockHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "lines": [
+    {
+      "reasonId": "game.shop.purchase",
+      "priceRuleId": "game.price.chair",
+      "priceRuleVersion": 1,
+      "amount": "80"
+    }
+  ],
+  "total": "-1"
+}
