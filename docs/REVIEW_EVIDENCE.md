@@ -35,3 +35,12 @@ REV-C04: прямоугольная gable roof в локальной систе�
 REV-C05: лестницы R7, а не MVP; любой support cycle запрещён, новый fixture STR-T11.
 REV-C06: bootstrap пустого проекта и граница контакта/пролёта vs reachability.
 Открыто: S1 exact predicates, polygon offset/union, triangulation, rounding policy, S4 mesh/collider, R3 support profile, fixture полного bootstrap. Баллы 2/3 сохранены: технические доказательства не получены. Следующий проход D — placement/materials/terrain.
+
+## Проход D — placement, materials, terrain
+Baseline f667dd2fecadf924d5f4e50147635d860673b51e; CI https://github.com/nurgeldiserikbay/house-builder-docs/actions/runs/46357728063 success.
+REV-D01: один canonical attachment frame, group return semantics, collision policy.
+REV-D02: tagged region and explicit UV parameters in draft world entity schema.
+REV-D03: furniture material slot command; no geometry mutation.
+REV-D04: missing MVP yard commands PaintGround/BuildPath/BuildFence formalized with fixtures.
+REV-D05: heightfield shared sample ownership and negative indices; R7 only.
+Открыто: inventory group codec, extension payload codecs, numerical collision tolerances, region intersection/remap implementation, ground pricing, asset and device measurements. 2/3 сохраняются до evidence. Следующий проход E — catalog/economy.

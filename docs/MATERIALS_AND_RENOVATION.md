@@ -30,3 +30,9 @@ MAT-T11 загрузка старого материала по pinned version.
 MAT-T12 отмена preview не меняет snapshot.
 ## Открыто
 Точный формат регионов и UV remap, лицензии текстур, URP batching, бюджеты текстур, поддержка сложных кривых поверхностей. Проверить прототипами; реальные тесты ещё не выполнены.
+
+## MAT-09 Транспортный профиль отделки
+Region является tagged union: whole либо polygon с локальными координатами uMm/vMm. UV rotationDegrees 0..359, repeatScalePermille positive, anchorUMm/anchorVMm signed mm. Цвет — восемь lowercase hex символов RRGGBBAA. LayerKey в MVP только base, региональные assignments могут возникать автоматически после remap; пользовательский polygon editor и несколько слоёв позже. В пределах одной surface/layer регионы не должны перекрываться внутренними областями; whole исключает другие assignments. OwnerId finish — providerEntityId; RoomMetadata.finishRefs производятся согласованно в той же транзакции, без копирования материала. Мебельный material override — компонент, не структурный FinishAssignment. ReplaceMaterialSlot меняет визуальный вариант, не габариты; геометрический вариант проходит отдельную placement validation.
+MAT-T13 whole и polygon overlap отклонён.
+MAT-T14 split/merge сохраняет UV frame, не только цвет.
+MAT-T15 мебельный slot override не меняет geometry/collider; несовместимый slot отклонён.

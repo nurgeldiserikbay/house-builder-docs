@@ -1,6 +1,6 @@
 # Gameplay contracts — проект v1.2
 ## Границы
-Схемы gameplay-command, economy-quote, ledger-entry, quest-state формализуют 14 команд. Они дополняют command-envelope, не заменяют доменные правила. PreviewToken из CORE_INTERFACES связывает revision, canonical command digest, quote и подтверждения. Quote не передаётся как доверенная цена в payload. Серверная авторитетность для реальных покупок — отдельный этап.
+Схемы gameplay-command, economy-quote, ledger-entry, quest-state формализуют 18 команд. Они дополняют command-envelope, не заменяют доменные правила. PreviewToken из CORE_INTERFACES связывает revision, canonical command digest, quote и подтверждения. Quote не передаётся как доверенная цена в payload. Серверная авторитетность для реальных покупок — отдельный этап.
 ## Экономика
 Quote.total равен checked sum(lines.amount); в MVP одна валюта и только неотрицательные суммы расходов. Возвраты и награды оформляются отдельными reason IDs и ledger entries, не отрицательными quote. Quote связывается с hash полного канонического command envelope и catalog lock; правило канонизации требует golden vectors. Ledger delta signed int64 string, ненулевой; entryId уникален, transactionId группирует проводки, accountId определяет кошелёк. Остаток = opening balance + сумма проводок после checkpoint. Начальный grant также проводка; checkpoint и compaction нельзя применять без проверяемого сохранения суммы и reward dedup.
 ## Покупка и размещение
@@ -10,7 +10,7 @@ ApplyFinish меняет всю указанную поверхность, пр�
 ## Задания и заказы
 QuestState содержит уникальный экземпляр и scopeInstanceId; claimed требует существующий rewardClaimId, остальные состояния не могут самовольно ссылаться на новый claim. Claim проверяет pinned definition, committed progress и уникальный ключ projectId+scopeInstanceId+questId+cycleId. SubmitOrder проверяет revision заказа внутри root revision; reward claim и закрытие заказа атомарны в project snapshot. MVP order scene требует явной локальной ревизии; синхронизация world-state schema добавлена. Никаких реальных платежей через эти команды.
 ## История
-Undo/Redo принимают ID записи, но domain проверяет, что она является допустимой вершиной соответствующего стека и зависимые изменения разрешимы. Не принимать before/after state от UI. HistoryEntry содержит ID, original commandId, typed reversible changes и фактическую стоимость; строгая схема change set остаётся следующим пакетом. Reward claims не откатываются. Новая операция очищает redo после успешного commit.
+Undo/Redo принимают ID записи, но domain проверяет, что она является допустимой вершиной соответствующего стека и зависимые изменения разрешимы. Не принимать before/after state от UI. HistoryEntry содержит ID, original commandId, typed reversible changes и фактическую стоимость; схема change set описана в HISTORY_AND_MIGRATIONS. Reward claims не откатываются. Новая операция очищает redo после успешного commit.
 ## Приёмка
 GP-T01 purchase invalid quantity schema rejection.
 GP-T02 quote sum mismatch rejected by domain.
@@ -23,3 +23,6 @@ GP-T08 stale order revision rejects submission.
 GP-T09 undo/redo invalid stack entry rejected.
 GP-T10 save/reload preserves ledger, order and quest identity.
 JSON fixtures проверяют транспортную форму; GP-T02–10 требуют domain implementation и не объявляются пройденными.
+
+## Двор и мебельная отделка
+Дополнительно ReplaceMaterialSlot, PaintGround, BuildPath, BuildFence: payloads в gameplay-command, правила PL/MAT/LAND. Они не входят автоматически в batch allowlist. Доменный registry проверяет geometry, footprint, surface compatibility и pinned definition. Ground region и path/fence extension payload codecs остаются задачей IMP-27.

@@ -1,0 +1,17 @@
+{
+  "commandId": "00000000-0000-4000-8000-000000000071",
+  "actorId": "00000000-0000-4000-8000-000000000072",
+  "typeId": "game.renovation.replace_material_slot",
+  "payloadVersion": 1,
+  "expectedRevision": "0",
+  "issuedRevision": "0",
+  "payload": {
+    "entityId": "00000000-0000-4000-8000-000000000074",
+    "semanticSlotKey": "fabric",
+    "variantRef": {
+      "id": "game.base.fabric.blue",
+      "version": 1
+    },
+    "tint": "ffffffff"
+  }
+}

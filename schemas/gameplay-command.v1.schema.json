@@ -993,6 +993,318 @@
               ]
             }
           }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.renovation.replace_material_slot"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "entityId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "semanticSlotKey": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "variantRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+                      "maxLength": 128
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version"
+                  ]
+                },
+                "tint": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}$"
+                }
+              },
+              "required": [
+                "entityId",
+                "semanticSlotKey",
+                "variantRef",
+                "tint"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.landscape.paint_ground"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "propertyId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "materialDefinitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+                      "maxLength": 128
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version"
+                  ]
+                },
+                "region": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "const": "whole"
+                        }
+                      },
+                      "required": [
+                        "kind"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "const": "polygon"
+                        },
+                        "vertices": {
+                          "type": "array",
+                          "minItems": 3,
+                          "maxItems": 4096,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "xMm": {
+                                "type": "string",
+                                "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                              },
+                              "zMm": {
+                                "type": "string",
+                                "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                              }
+                            },
+                            "required": [
+                              "xMm",
+                              "zMm"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "vertices"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "propertyId",
+                "materialDefinitionRef",
+                "region"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.landscape.build_path"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "propertyId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "definitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+                      "maxLength": 128
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version"
+                  ]
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 4096,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "xMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      },
+                      "zMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      }
+                    },
+                    "required": [
+                      "xMm",
+                      "zMm"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "propertyId",
+                "definitionRef",
+                "points"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.landscape.build_fence"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "propertyId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "definitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+                      "maxLength": 128
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "version"
+                  ]
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 4096,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "xMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      },
+                      "zMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      }
+                    },
+                    "required": [
+                      "xMm",
+                      "zMm"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "propertyId",
+                "definitionRef",
+                "points"
+              ]
+            }
+          }
         }
       ]
     }

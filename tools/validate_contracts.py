@@ -48,7 +48,7 @@ for path in sorted((ROOT / "fixtures/schema").glob("*.json")):
     else:
         print(f"{path.name}: expected schema result")
     count += 1
-assert count >= 28
+assert count >= 33
 print(f"{len(schemas)} schemas, {count} fixtures checked")
 
 # Verify topology fixture structure and independently recompute simple polygon areas.

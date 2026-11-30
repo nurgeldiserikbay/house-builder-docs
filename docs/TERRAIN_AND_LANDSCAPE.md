@@ -33,3 +33,10 @@ LAND-T14 два здания на участке после round-trip.
 LAND-T15 тест большого участка и пакетного изменения без зависания.
 ## Открыто
 Terrain limits, точность интерполяции, LOD stitching, профили опор и проверка на целевых телефонах. Heightfield выбран предварительно; объёмный terrain не входит в MVP. ExpandPlot, Raise, Lower, Flatten, Smooth, второе здание и водоёмы — R7+. PathBuild MVP ограничен плоским участком.
+
+## LAND-09 Команды двора MVP
+PaintGround: целый участок либо простой полигон внутри собственности; материал pinned, replacement preview, цена по покрываемой площади; хранение отдельным groundRegion extension entity, не в texture pixels. PathBuild/FenceBuild: простая polyline с минимум двумя точками, без нулевых сегментов, width/height из pinned definition, footprint полностью внутри участка; данные через registered extension payload. Path overlap разрешён только по явному profile; ворота в MVP — каталог fence segment с clearance, не физическая симуляция открывания. Редактирование/удаление через обычные команды и remap. Flat terrain не требует dense chunks. Для будущего heightfield shared border sample хранится в одном каноническом owner chunk (полуоткрытые диапазоны индексов); соседний mesh читает тот же sample. При отрицательных индексах использовать floor division, не truncation. Формат sample layout окончательно фиксируется в R7; не записывать независимые дубли границ.
+LAND-T16 paint polygon вне участка отклоняется атомарно.
+LAND-T17 path/fence с pivot внутри, но footprint снаружи отклонён.
+LAND-T18 path и fence сохраняются как typed payload, не mesh.
+LAND-T19 отрицательные chunk indices и общая граница дают один sample owner (R7).
