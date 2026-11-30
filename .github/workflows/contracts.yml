@@ -17,3 +17,5 @@ jobs:
 
       - run: python tools/validate_geometry_fixtures.py
       - run: python tools/validate_traceability.py
+
+      - run: python tools/validate_recovery_fixtures.py

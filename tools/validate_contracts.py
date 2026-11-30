@@ -24,9 +24,9 @@ for path in sorted((ROOT / "schemas").glob("*.schema.json")):
     Draft202012Validator.check_schema(schema)
     assert schema["$id"] not in schemas, schema["$id"]
     schemas[schema["$id"]] = schema
-assert len(schemas) >= 19
+assert len(schemas) >= 20
 registry = Registry().with_resources((key, Resource.from_contents(value)) for key, value in schemas.items())
-mapping = {"world": "world-state", "command": "command-envelope", "pack": "pack-manifest", "save": "save-envelope", "construction": "construction-command", "gameplay": "gameplay-command", "quote": "economy-quote", "ledger": "ledger-entry", "quest": "quest-state", "changeset": "change-set", "history": "history-entry", "batch": "batch-command", "inventory": "inventory-entry", "wallet": "wallet", "taxonomy": "taxonomy"}
+mapping = {"world": "world-state", "command": "command-envelope", "pack": "pack-manifest", "save": "save-envelope", "construction": "construction-command", "gameplay": "gameplay-command", "quote": "economy-quote", "ledger": "ledger-entry", "quest": "quest-state", "changeset": "change-set", "history": "history-entry", "batch": "batch-command", "inventory": "inventory-entry", "wallet": "wallet", "taxonomy": "taxonomy", "marker": "commit-marker"}
 count = 0
 for path in sorted((ROOT / "fixtures/schema").glob("*.json")):
     name = mapping[path.name.split("-")[0].split(".")[0]]
@@ -48,7 +48,7 @@ for path in sorted((ROOT / "fixtures/schema").glob("*.json")):
     else:
         print(f"{path.name}: expected schema result")
     count += 1
-assert count >= 43
+assert count >= 46
 print(f"{len(schemas)} schemas, {count} fixtures checked")
 
 # Verify topology fixture structure and independently recompute simple polygon areas.
@@ -87,3 +87,6 @@ for label, envelope, schema_ok, integrity_ok in vectors(load(ROOT / "fixtures/sc
             ok = False
     assert ok == integrity_ok, label
     print(f"save integrity vector: {label}: expected result")
+
+# Known independent SHA-256 standard vector, not derived from the fixture generator.
+assert hashlib.sha256(b"abc").hexdigest()=="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"

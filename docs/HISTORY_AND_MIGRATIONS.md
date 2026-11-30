@@ -20,3 +20,9 @@ MIG-T03 unknown optional component payload retained.
 MIG-T04 incompatible history requires explicit recovery decision.
 ## Открыто
 Строгие схемы payload коллекций, C# coordinator, migration golden pair реальной предыдущей версии, crash injection, canonical command hashes. Схемы v1 проектные до первого утверждённого релиза; затем изменение требует новой версии. Тесты доменной истории и миграции пока planned.
+
+## Версионность и проверка миграции
+Migration registry должен иметь единственный детерминированный путь для каждой поддерживаемой версии; пропуск версии допускается только явной протестированной миграцией. Проверить исходную схему перед преобразованием; неизвестная будущая версия остаётся неизменной. Unknown optional payload сохраняется как lossless JSON value (не обещать byte-identical whitespace после сериализации); числовые токены без потери точности, запрещены coercion/unknown field discard. Полный original bytes сохраняется в backup. Миграция не увеличивает gameplay revision без изменения игрового состояния, но увеличивает storage generation. Если изменение влияет на gameplay semantics, требуется отдельный explicit migration policy и invalidation previews. История и receipts должны быть мигрированы либо явно заблокированы; нельзя молча сбрасывать dedup или rewards. Golden pair реального предыдущего релиза обязателен до выпуска первой несовместимой схемы.
+MIG-T05 ambiguous migration path rejected.
+MIG-T06 unknown numeric payload preserved without precision loss.
+MIG-T07 migrated history references and reward keys remain valid.

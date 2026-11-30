@@ -53,3 +53,12 @@ REV-E03: quest claimed requires rewardClaimId, root unlock collection.
 REV-E04: taxonomy schema and optional variant/price access metadata.
 REV-E05: durable receipt actor/project identity, draft world fixtures synchronized.
 Открыто: price rounding, sell credit preview schema, acquisition component codec, group attachment validator, taxonomy graph checks, full economy simulation S6, asset pipeline S5, ledger checkpoint design. 2/3 сохраняются до evidence. Следующий проход F — saves/migrations.
+
+## Проход F — saves, recovery, history, migrations
+Baseline a3e970470ac05a28b30e32d2da0726e9a2f8e830; CI https://github.com/nurgeldiserikbay/house-builder-docs/actions/runs/46359135797 success.
+REV-F01: A/B marker schema, distinct storage generation vs gameplay revision.
+REV-F02: recovery selection and nine abstract golden scenarios; uncommitted slot ignored.
+REV-F03: explicit recovery for corrupt latest commit; future version not downgraded.
+REV-F04: project copy typed remap, retain reward keys, fail closed on unknown refs.
+REV-F05: unique migration path, lossless unknown data, independent SHA vector.
+Открыто: actual Android durability, atomic marker publication/framing, file locks, canonical JSON codec, typed remap implementation, real migration golden pairs, ledger checkpoint. Баллы остаются 2/3 до evidence. Следующий проход G — UI/performance.

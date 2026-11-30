@@ -1,0 +1,9 @@
+{
+  "magic": "HB-COMMIT",
+  "formatVersion": 1,
+  "worldId": "00000000-0000-4000-8000-000000000001",
+  "generation": "7",
+  "revision": "5",
+  "slot": "A",
+  "envelopeSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}
