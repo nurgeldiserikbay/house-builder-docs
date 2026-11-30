@@ -35,8 +35,8 @@ Baseline: 6246ca6d2863b8d7aaa4122d5450aa2c4e3e7341. M — MVP, L — будущ�
 | FR-30 | M | SAVE-T08, SAVE-T09, SAVE-T10, SAVE-T11, SAVE-T12 | planned |
 | FR-31 | M | SAVE-T14, SAVE-T15 | planned |
 | FR-32 | L | SAVE-T16, FUT-T03 | planned |
-| FR-33 | M | UX-T01, UX-T02, UX-T03, UX-T04, UX-T05, UX-T06 | planned |
-| FR-34 | M | GDD-T09, UX-T12, PERF-T12, GDD-T11 | planned |
+| FR-33 | M | UX-T01, UX-T02, UX-T03, UX-T04, UX-T05, UX-T06, UX-T17, UX-T18, UX-T22 | planned |
+| FR-34 | M | GDD-T09, UX-T12, PERF-T12, GDD-T11, UX-T21 | planned |
 | FR-35 | L | FUT-T01 | planned |
 | FR-36 | M | GDD-T07, GDD-T15 | planned |
 | FR-37 | M | MOD-T02, MOD-T03, MOD-T09 | planned |
@@ -47,7 +47,7 @@ Baseline: 6246ca6d2863b8d7aaa4122d5450aa2c4e3e7341. M — MVP, L — будущ�
 | NFR-02 | M | TX-T01, TX-T02, TX-T03, TX-T04, TX-T05, TX-T06, TX-T07, TX-T08 | planned |
 | NFR-03 | M | MOD-T10 | planned |
 | NFR-04 | M | CAT-T17, SAVE-T14 | planned |
-| NFR-05 | M | PERF-T01, PERF-T03, PERF-T04, PERF-T11 | planned |
+| NFR-05 | M | PERF-T01, PERF-T03, PERF-T04, PERF-T11, PERF-T16, PERF-T17, PERF-T18, PERF-T19 | planned |
 | NFR-06 | M | UX-T08, UX-T13, UX-T14 | planned |
 | NFR-07 | M | DOC-T01 | planned |
 

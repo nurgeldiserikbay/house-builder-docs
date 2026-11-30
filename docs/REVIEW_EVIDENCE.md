@@ -62,3 +62,13 @@ REV-F03: explicit recovery for corrupt latest commit; future version not downgra
 REV-F04: project copy typed remap, retain reward keys, fail closed on unknown refs.
 REV-F05: unique migration path, lossless unknown data, independent SHA vector.
 Открыто: actual Android durability, atomic marker publication/framing, file locks, canonical JSON codec, typed remap implementation, real migration golden pairs, ledger checkpoint. Баллы остаются 2/3 до evidence. Следующий проход G — UI/performance.
+
+## Проход G — UI/UX, graphics, performance
+Baseline 34ae9a507e62de7d6b4c3c989a7656bcee8c8c35; CI https://github.com/nurgeldiserikbay/house-builder-docs/actions/runs/46359452437 success.
+REV-G01: order scene vs independent project clarified; explicit wallet labels.
+REV-G02: input arbitration, confirm lock, background/unknown outcome recovery.
+REV-G03: project creation and selection lifecycle, photo export, localization/accessibility.
+REV-G04: metric definitions, per-run gates, synthetic percentile and aggregation vectors.
+REV-G05: resource ownership, bounded jobs, adaptive quality without domain changes.
+REV-G06: benchmark evidence template; no fabricated device values.
+Открыто: device matrix, Unity UI stack, landscape confirmation, accessibility API, final budgets, visual samples, actual S4/S5/R5/R6 benchmarks. Баллы сохраняются 2/3 до evidence. Следующий проход H — security/testing.

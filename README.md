@@ -21,6 +21,7 @@
 - [Функциональные требования](docs/REQUIREMENTS.md)
 - [Интерфейс и управление](docs/UI_UX.md)
 - [Графика и производительность](docs/PERFORMANCE.md)
+- [Шаблон отчёта измерений](docs/BENCHMARK_REPORT_TEMPLATE.md)
 - [Безопасность и приватность](docs/SECURITY.md)
 - [Стратегия тестирования](docs/TESTING.md)
 - [Дорожная карта](docs/ROADMAP.md)

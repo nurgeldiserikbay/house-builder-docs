@@ -19,3 +19,5 @@ jobs:
       - run: python tools/validate_traceability.py
 
       - run: python tools/validate_recovery_fixtures.py
+
+      - run: python tools/validate_performance_fixtures.py
