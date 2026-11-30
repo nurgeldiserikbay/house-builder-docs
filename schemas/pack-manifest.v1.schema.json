@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:house-builder:pack-manifest:1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "packId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+      "maxLength": 128
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "appApiRange": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "requiredModules": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+        "maxLength": 128
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "maxProperties": 256
+    },
+    "requiredPacks": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+        "maxLength": 128
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "maxProperties": 256
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:house-builder:definition:1"
+      },
+      "maxItems": 10000,
+      "minItems": 0
+    },
+    "platformArtifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "platform": {
+            "enum": [
+              "android",
+              "ios",
+              "web",
+              "editor"
+            ]
+          },
+          "artifactKey": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "byteLength": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,19})$"
+          }
+        },
+        "required": [
+          "platform",
+          "artifactKey",
+          "sha256",
+          "byteLength"
+        ]
+      },
+      "maxItems": 1000,
+      "minItems": 0
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "maxItems": 64,
+      "minItems": 0
+    },
+    "licenseManifest": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assetKey": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "licenseId": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "attribution": {
+            "type": "string",
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "assetKey",
+          "licenseId",
+          "source",
+          "attribution"
+        ]
+      },
+      "maxItems": 100000,
+      "minItems": 0
+    },
+    "signatureRef": {
+      "type": "string",
+      "maxLength": 256
+    }
+  },
+  "required": [
+    "packId",
+    "version",
+    "schemaVersion",
+    "appApiRange",
+    "requiredModules",
+    "requiredPacks",
+    "definitions",
+    "platformArtifacts",
+    "locales",
+    "licenseManifest"
+  ]
+}

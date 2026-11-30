@@ -1,0 +1,448 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:house-builder:world-state:1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "worldId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "modeId": {
+      "enum": [
+        "creative",
+        "progression"
+      ]
+    },
+    "catalogLock": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "packId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+            "maxLength": 128
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "manifestHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "packId",
+          "version",
+          "manifestHash"
+        ]
+      },
+      "maxItems": 256,
+      "minItems": 0
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "worldId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:world-entity:1"
+          },
+          "maxItems": 100000,
+          "minItems": 0
+        },
+        "inventory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "entryId": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "definitionRef": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+                    "maxLength": 128
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                  }
+                },
+                "required": [
+                  "id",
+                  "version"
+                ]
+              },
+              "instanceId": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "quantity": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              },
+              "state": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "entryId",
+              "definitionRef",
+              "quantity",
+              "state"
+            ]
+          },
+          "maxItems": 10000,
+          "minItems": 0
+        },
+        "wallets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "currencyId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+                "maxLength": 128
+              },
+              "balance": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,19})$"
+              }
+            },
+            "required": [
+              "currencyId",
+              "balance"
+            ]
+          },
+          "maxItems": 64,
+          "minItems": 0
+        },
+        "moduleStates": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 256,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "worldId",
+        "entities",
+        "inventory",
+        "wallets",
+        "moduleStates"
+      ]
+    },
+    "orders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "templateRef": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+                "maxLength": 128
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "id",
+              "version"
+            ]
+          },
+          "status": {
+            "enum": [
+              "active",
+              "submitted",
+              "claimed",
+              "abandoned"
+            ]
+          },
+          "scene": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "worldId": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "entities": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:house-builder:world-entity:1"
+                },
+                "maxItems": 100000,
+                "minItems": 0
+              },
+              "inventory": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "entryId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                    },
+                    "definitionRef": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+                          "maxLength": 128
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 2147483647
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "version"
+                      ]
+                    },
+                    "instanceId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                    },
+                    "quantity": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]{0,18}$"
+                    },
+                    "state": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "entryId",
+                    "definitionRef",
+                    "quantity",
+                    "state"
+                  ]
+                },
+                "maxItems": 10000,
+                "minItems": 0
+              },
+              "wallets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "currencyId": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+                      "maxLength": 128
+                    },
+                    "balance": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]{0,19})$"
+                    }
+                  },
+                  "required": [
+                    "currencyId",
+                    "balance"
+                  ]
+                },
+                "maxItems": 64,
+                "minItems": 0
+              },
+              "moduleStates": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:house-builder:component-envelope:1"
+                },
+                "maxItems": 256,
+                "minItems": 0
+              }
+            },
+            "required": [
+              "worldId",
+              "entities",
+              "inventory",
+              "wallets",
+              "moduleStates"
+            ]
+          }
+        },
+        "required": [
+          "orderId",
+          "templateRef",
+          "status",
+          "scene"
+        ]
+      },
+      "maxItems": 1000,
+      "minItems": 0
+    },
+    "questStates": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "maxItems": 10000,
+      "minItems": 0
+    },
+    "rewardClaims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "claimId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "scopeInstanceId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "questId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+            "maxLength": 128
+          },
+          "cycleId": {
+            "type": "string",
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "claimId",
+          "scopeInstanceId",
+          "questId",
+          "cycleId"
+        ]
+      },
+      "maxItems": 100000,
+      "minItems": 0
+    },
+    "dedupFloorRevision": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "appliedCommands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "commandId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "payloadHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,19})$"
+          },
+          "result": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "commandId",
+          "payloadHash",
+          "revision",
+          "result"
+        ]
+      },
+      "maxItems": 10000,
+      "minItems": 0
+    },
+    "ledger": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "maxItems": 100000,
+      "minItems": 0
+    },
+    "undoHistory": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "maxItems": 1000,
+      "minItems": 0
+    },
+    "redoHistory": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "maxItems": 1000,
+      "minItems": 0
+    },
+    "moduleManifest": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:house-builder:module-manifest:1"
+      },
+      "maxItems": 256,
+      "minItems": 0
+    }
+  },
+  "required": [
+    "worldId",
+    "schemaVersion",
+    "revision",
+    "modeId",
+    "catalogLock",
+    "scene",
+    "orders",
+    "questStates",
+    "rewardClaims",
+    "dedupFloorRevision",
+    "appliedCommands",
+    "ledger",
+    "undoHistory",
+    "redoHistory",
+    "moduleManifest"
+  ]
+}

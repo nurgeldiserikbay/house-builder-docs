@@ -1,0 +1,1112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:house-builder:world-entity:1",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "property"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "origin": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "xMm": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+            },
+            "yMm": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+            },
+            "zMm": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+            }
+          },
+          "required": [
+            "xMm",
+            "yMm",
+            "zMm"
+          ]
+        },
+        "boundaryPolygon": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "xMm": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+              },
+              "zMm": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+              }
+            },
+            "required": [
+              "xMm",
+              "zMm"
+            ]
+          },
+          "maxItems": 4096,
+          "minItems": 3
+        },
+        "terrainId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "origin",
+        "boundaryPolygon",
+        "terrainId",
+        "components"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "building"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "localOrigin": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "xMm": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+            },
+            "yMm": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+            },
+            "zMm": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+            }
+          },
+          "required": [
+            "xMm",
+            "yMm",
+            "zMm"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "localOrigin",
+        "components"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "level"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "elevationMm": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+        },
+        "heightMm": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "elevationMm",
+        "heightMm",
+        "components"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "foundation"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "polygon": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "xMm": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+              },
+              "zMm": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+              }
+            },
+            "required": [
+              "xMm",
+              "zMm"
+            ]
+          },
+          "maxItems": 4096,
+          "minItems": 3
+        },
+        "thicknessMm": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$"
+        },
+        "elevationMm": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+        },
+        "definitionRef": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+              "maxLength": 128
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "polygon",
+        "thicknessMm",
+        "elevationMm",
+        "definitionRef",
+        "components"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "wallNode"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "xMm": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+        },
+        "zMm": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "xMm",
+        "zMm",
+        "components"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "wallSegment"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "startNodeId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "endNodeId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "thicknessMm": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$"
+        },
+        "heightMm": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$"
+        },
+        "definitionRef": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+              "maxLength": 128
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "startNodeId",
+        "endNodeId",
+        "thicknessMm",
+        "heightMm",
+        "definitionRef",
+        "components"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "opening"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "offsetMm": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "widthMm": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$"
+        },
+        "sillMm": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "heightMm": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$"
+        },
+        "definitionRef": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+              "maxLength": 128
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "offsetMm",
+        "widthMm",
+        "sillMm",
+        "heightMm",
+        "definitionRef",
+        "components"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "slab"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "polygon": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "xMm": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+              },
+              "zMm": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+              }
+            },
+            "required": [
+              "xMm",
+              "zMm"
+            ]
+          },
+          "maxItems": 4096,
+          "minItems": 3
+        },
+        "holes": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "xMm": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                },
+                "zMm": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                }
+              },
+              "required": [
+                "xMm",
+                "zMm"
+              ]
+            },
+            "maxItems": 4096,
+            "minItems": 3
+          },
+          "maxItems": 128,
+          "minItems": 0
+        },
+        "thicknessMm": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$"
+        },
+        "definitionRef": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+              "maxLength": 128
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "polygon",
+        "holes",
+        "thicknessMm",
+        "definitionRef",
+        "components"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "roof"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "footprint": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "xMm": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+              },
+              "zMm": {
+                "type": "string",
+                "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+              }
+            },
+            "required": [
+              "xMm",
+              "zMm"
+            ]
+          },
+          "maxItems": 4096,
+          "minItems": 3
+        },
+        "definitionRef": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+              "maxLength": 128
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ]
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "footprint",
+        "definitionRef",
+        "parameters",
+        "components"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "object"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "definitionRef": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+              "maxLength": 128
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ]
+        },
+        "levelId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "position": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "xMm": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+            },
+            "yMm": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+            },
+            "zMm": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+            }
+          },
+          "required": [
+            "xMm",
+            "yMm",
+            "zMm"
+          ]
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "attachment": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "providerEntityId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "semanticSurfaceKey": {
+              "type": "string",
+              "maxLength": 256
+            },
+            "localAnchor": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "xMm": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                },
+                "yMm": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                },
+                "zMm": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                }
+              },
+              "required": [
+                "xMm",
+                "yMm",
+                "zMm"
+              ]
+            }
+          },
+          "required": [
+            "providerEntityId",
+            "semanticSurfaceKey",
+            "localAnchor"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "definitionRef",
+        "position",
+        "rotation",
+        "scale",
+        "components"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "roomMetadata"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "regionAnchor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "xMm": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+            },
+            "zMm": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+            }
+          },
+          "required": [
+            "xMm",
+            "zMm"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "usage": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "finishRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "maxItems": 10000,
+          "minItems": 0
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "regionAnchor",
+        "label",
+        "usage",
+        "finishRefs",
+        "components"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "terrain"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "baseElevationMm": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "baseElevationMm",
+        "components"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "terrainChunk"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "chunkX": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+        },
+        "chunkZ": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+        },
+        "sampleSpacingMm": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$"
+        },
+        "elevationSamplesMm": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+          },
+          "maxItems": 1000000,
+          "minItems": 0
+        },
+        "materialLayers": {
+          "type": "object"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "chunkX",
+        "chunkZ",
+        "sampleSpacingMm",
+        "elevationSamplesMm",
+        "materialLayers",
+        "components"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "finishAssignment"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "surfaceRef": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "providerEntityId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "semanticSurfaceKey": {
+              "type": "string",
+              "maxLength": 256
+            },
+            "localAnchor": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "xMm": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                },
+                "yMm": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                },
+                "zMm": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                }
+              },
+              "required": [
+                "xMm",
+                "yMm",
+                "zMm"
+              ]
+            }
+          },
+          "required": [
+            "providerEntityId",
+            "semanticSurfaceKey",
+            "localAnchor"
+          ]
+        },
+        "materialDefinitionRef": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+              "maxLength": 128
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ]
+        },
+        "region": {
+          "type": "object"
+        },
+        "tint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}$"
+        },
+        "uvParameters": {
+          "type": "object"
+        },
+        "layerKey": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "surfaceRef",
+        "materialDefinitionRef",
+        "region",
+        "tint",
+        "uvParameters",
+        "layerKey",
+        "components"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "const": "extension"
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "typeId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+          "maxLength": 128
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "payload": {
+          "type": "object"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:house-builder:component-envelope:1"
+          },
+          "maxItems": 64,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entityId",
+        "kind",
+        "ownerId",
+        "typeId",
+        "schemaVersion",
+        "payload",
+        "components"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:house-builder:save-envelope:1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "magic": {
+      "const": "HB-SAVE"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "worldId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "modeId": {
+      "enum": [
+        "creative",
+        "progression"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "appVersion": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "payloadLength": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "payloadEncoding": {
+      "const": "base64-utf8-json"
+    },
+    "payload": {
+      "type": "string",
+      "contentEncoding": "base64",
+      "maxLength": 67108864
+    }
+  },
+  "required": [
+    "magic",
+    "formatVersion",
+    "worldId",
+    "revision",
+    "modeId",
+    "createdAt",
+    "updatedAt",
+    "appVersion",
+    "payloadLength",
+    "checksum",
+    "payloadEncoding",
+    "payload"
+  ]
+}

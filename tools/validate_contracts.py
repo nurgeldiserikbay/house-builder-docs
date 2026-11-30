@@ -1,0 +1,52 @@
+"""Validate schema documents and fixtures locally; no network reference resolution."""
+import base64
+import hashlib
+import json
+from pathlib import Path
+from jsonschema import Draft202012Validator, FormatChecker
+from referencing import Registry, Resource
+
+ROOT = Path(__file__).resolve().parents[1]
+def no_duplicates(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate key: {key}")
+        result[key] = value
+    return result
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=no_duplicates, parse_constant=lambda s: (_ for _ in ()).throw(ValueError(s)))
+
+schemas = {}
+for path in sorted((ROOT / "schemas").glob("*.schema.json")):
+    schema = load(path)
+    Draft202012Validator.check_schema(schema)
+    assert schema["$id"] not in schemas, schema["$id"]
+    schemas[schema["$id"]] = schema
+assert len(schemas) >= 8
+registry = Registry().with_resources((key, Resource.from_contents(value)) for key, value in schemas.items())
+mapping = {"world": "world-state", "command": "command-envelope", "pack": "pack-manifest", "save": "save-envelope"}
+count = 0
+for path in sorted((ROOT / "fixtures/schema").glob("*.json")):
+    name = mapping[path.name.split("-")[0].split(".")[0]]
+    validator = Draft202012Validator(schemas[f"urn:house-builder:{name}:1"], registry=registry, format_checker=FormatChecker())
+    data = load(path)
+    errors = list(validator.iter_errors(data))
+    expected_invalid = path.name.endswith(".invalid.json")
+    assert bool(errors) == expected_invalid, (path.name, [e.message for e in errors])
+    if name == "save" and not expected_invalid:
+        raw = base64.b64decode(data["payload"], validate=True)
+        assert len(raw) == int(data["payloadLength"])
+        assert hashlib.sha256(raw).hexdigest() == data["checksum"]
+        world = json.loads(raw.decode("utf-8"), object_pairs_hook=no_duplicates)
+        Draft202012Validator(schemas["urn:house-builder:world-state:1"], registry=registry).validate(world)
+        assert all(data[k] == world[k] for k in ("worldId", "revision", "modeId"))
+    if path.name.endswith(".domain-invalid.json"):
+        # This fixture passes the schema, but must fail the future domain validator.
+        print(f"{path.name}: schema passes; domain validation NOT implemented")
+    else:
+        print(f"{path.name}: expected schema result")
+    count += 1
+assert count >= 7
+print(f"{len(schemas)} schemas, {count} fixtures checked")

@@ -17,4 +17,13 @@ moduleId, version, coreApiRange, requiredModules, optionalModules, componentType
 ## Совместимость
 Схемы v1 неизменяемы после принятия; новая версия публикуется новым файлом. Миграции детерминированы, unknown payload round-trip, резервное копирование. Не использовать удалённый $ref при runtime validation; локальный allowlisted schema registry.
 ## Статус
-Схемы предварительные. WorldState, SaveEnvelope, PackManifest, геометрические payloads и fixtures будут добавлены следующим пакетом. Выбор десятичных строк для 64-bit значений — предлагаемое уточнение, требующее синхронизации WORLD_MODEL/SAVE_SYSTEM и проверки codec на IL2CPP.
+Схемы предварительные. WorldEntity, WorldState, SaveEnvelope, PackManifest и первые fixtures добавлены. Профильные payload schemas, ledger/quest/history, полноценные domain validators остаются открытыми. Выбор десятичных строк для 64-bit значений — предлагаемое уточнение, требующее синхронизации WORLD_MODEL/SAVE_SYSTEM и проверки codec на IL2CPP.
+
+## WorldState / project aggregate
+WorldState содержит scene личного дома и вложенные order scenes с отдельными budget/wallets. Scene.worldId равен ID корня для личного дома и отдельному ID для заказа. Entity.ownerId — единственная ссылка владения; обратные коллекции derived. Для объектов position/rotation/scale локальны относительно attachment host, при отсутствии host — относительно level либо property. Terrain отдельная сущность, chunks принадлежат terrain. Extension entity сохраняет незнакомый type/version/payload; неизвестные обязательные возможности fail closed. Границы массива — транспортные защитные максимумы, игровые лимиты ниже. Domain validator проверяет тип владельца, ссылки, UUID uniqueness, диапазоны i64/u64, topology, ledger и режим. Схема не гарантирует эти свойства.
+## SaveEnvelope
+Внешний envelope содержит base64 UTF-8 JSON payload. payloadLength — длина декодированных байтов, checksum — SHA-256 этих же байтов (lowercase hex). Проверить лимит до выделения памяти, строгий base64, checksum, UTF-8, duplicate keys, world schema и совпадение worldId/revision/modeId. CatalogLock и moduleManifest только внутри WorldState, не дублируются. Это предварительный переносимый формат прототипа; base64 overhead измерить в S3, при необходимости отдельный бинарный контейнер через formatVersion.
+## PackManifest
+Встроенный пакет может не иметь signatureRef; удалённый обязан иметь проверяемую подпись и доверенный внешний provenance согласно SECURITY. artifactKey — логический ключ, не URL или путь. Схема проверяет форму, resolver проверяет версии, hashes, лицензии и platform compatibility. Подпись canonical manifest требует отдельного решения перед R9.
+## Проверка
+python -m pip install -r tools/requirements-contracts.txt; python tools/validate_contracts.py. CI запускает эту проверку на push/PR. Domain-invalid fixture специально проходит JSON Schema; отдельный доменный тест обязателен в R2. CI результат не заявляется до просмотра запуска.
