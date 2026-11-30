@@ -348,6 +348,36 @@
       "expected": {
         "valid": true
       }
+    },
+    {
+      "id": "STR-T11",
+      "kind": "support",
+      "roots": [
+        "foundation"
+      ],
+      "nodes": [
+        "foundation",
+        "wall",
+        "roof"
+      ],
+      "edges": [
+        [
+          "wall",
+          "foundation"
+        ],
+        [
+          "wall",
+          "roof"
+        ],
+        [
+          "roof",
+          "wall"
+        ]
+      ],
+      "expected": {
+        "valid": false,
+        "error": "SUPPORT_CYCLE"
+      }
     }
   ]
 }

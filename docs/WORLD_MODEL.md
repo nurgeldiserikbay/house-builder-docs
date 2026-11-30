@@ -11,7 +11,7 @@
 | WallNode | Level | xMm, zMm |
 | WallSegment | Level | startNodeId, endNodeId, thicknessMm, heightMm, definitionRef |
 | Opening | WallSegment | offsetMm, widthMm, sillMm, heightMm, definitionRef |
-| Slab | Level | polygon, holes, thicknessMm |
+| Slab | Level | polygon, holes, thicknessMm, elevationMm, role, definitionRef |
 | Roof | Building | footprint, parameters, definitionRef |
 | Object | Property | definitionRef, levelId optional, attachment, components |
 | RoomMetadata | Level | regionAnchor, label, usage, finishRefs |

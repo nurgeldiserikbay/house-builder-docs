@@ -59,12 +59,12 @@ def evaluate(c):
     raise ValueError(kind)
 def main():
     data=json.loads((ROOT/"fixtures/geometry/structures.v1.json").read_text(encoding="utf-8"))
-    assert data["fixtureVersion"]==1 and len(data["cases"])==13
-    assert len({c["id"] for c in data["cases"]})==13
+    assert data["fixtureVersion"]==1 and len(data["cases"])==14
+    assert len({c["id"] for c in data["cases"]})==14
     for case in data["cases"]:
         result=evaluate(case)
         assert result==case["expected"], (case["id"],result,case["expected"])
         print(case["id"],"reference result matches")
-    print("13 reference checks passed; production geometry, polygon validity and support coverage NOT tested")
+    print("14 reference checks passed; production geometry, polygon validity and support coverage NOT tested")
 if __name__=="__main__":
     main()

@@ -476,6 +476,17 @@
                       "minimum": 1
                     }
                   }
+                },
+                "elevationMm": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                },
+                "role": {
+                  "enum": [
+                    "floor",
+                    "overhead",
+                    "interlevel"
+                  ]
                 }
               },
               "required": [
@@ -483,7 +494,9 @@
                 "polygon",
                 "holes",
                 "thicknessMm",
-                "definitionRef"
+                "definitionRef",
+                "elevationMm",
+                "role"
               ]
             }
           }

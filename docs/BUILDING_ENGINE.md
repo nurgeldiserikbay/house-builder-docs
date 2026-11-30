@@ -9,7 +9,7 @@ Foundation, Wall, Column, Slab, Stair, Opening, Roof, Railing. Опоры и с�
 ## Размещение
 Поверхности со стабильными ID, локальными координатами, границами и допустимыми категориями. Attachment хранит parent ID и локальный transform; циклы запрещены. Перенос родителя переносит потомков. При удалении опоры preview показывает затронутые предметы и предлагает перенос в инвентарь либо отмену; ничего не удалять молча.
 ## Контракты
-IGeometryProvider, IPlacementRule, IStructureRule, IConnectionProvider, ISurfaceProvider, ICostCalculator, IEditHandler, IElementSerializer. Регистрация по namespaced type ID. Новые правила возвращают структурированные ошибки, severity и затронутые ID. Порядок проверки детерминирован.
+IGeometryProvider, IPlacementRule, IStructureRule, IConnectionProvider, ISurfaceProvider, ICostCalculator, ICommandPlanner, IComponentCodec. Сигнатуры CORE_INTERFACES имеют приоритет над обзором. Регистрация по namespaced type ID. Новые правила возвращают структурированные ошибки, severity и затронутые ID. Порядок проверки детерминирован.
 ## Команды
 BuildWall, MoveWall, SplitWall, AddOpening, MoveOpening, AddLevel, AddSlab, AddRoof, ApplyMaterial, PlaceObject, MoveObject, RemoveElement, ExpandPlot. Preview -> validate -> commit -> derived rebuild. При устаревшей ревизии повторная проверка. Массовое редактирование атомарно.
 ## Приёмка
@@ -25,3 +25,6 @@ BuildWall, MoveWall, SplitWall, AddOpening, MoveOpening, AddLevel, AddSlab, AddR
 MVP: одно здание и один доступный уровень; Foundation, Wall, Opening, Slab, Roof. Column, Stair, Railing, дополнительные этажи и сложные крыши предусмотрены расширяемыми контрактами, но не обязательны для первого релиза. Комнаты, опоры и допустимость вычисляются для предложенного состояния до commit; mesh/collider после commit. Приёмочные сценарии дополнительных этажей и расширения участка относятся к R7. Фундамент представлен отдельной сущностью в WORLD_MODEL. Подробные алгоритмы GEOMETRY_ENGINE и STRUCTURE_RULES имеют приоритет над обзором.
 ## Риски и исследования
 Численная устойчивость, сложные пересечения, идентичность поверхностей при перестройке, триангуляция контуров с отверстиями, крыши, коллизии и производительность. До принятия окончательных алгоритмов нужны малые прототипы и golden fixtures.
+
+## Создание пустого дома
+Создание проекта через bootstrap factory атомарно создаёт property, terrain, building и один level с устойчивыми IDs; пустое здание не содержит конструкций. Foundation, стены и slab добавляются обычными командами. Bootstrap не должен вызывать отдельные платные операции или оставлять частичный проект. Восстановление прерванного создания проверяется SAVE/TRANSACTION_MODEL. Новый уровень и второе здание — R7. Существующая world-empty fixture проверяет минимальную транспортную форму, не завершённый bootstrap.

@@ -25,3 +25,13 @@ Baseline 60a539799d3e6cfd7558a474e335c2d834afc263; CI https://github.com/nurgeld
 - REV-B05: assembly dependency matrix, atomic registry, owner-controlled changes.
 - REV-B06: устранены конкурирующие интерфейсы planner/rule на уровне проектного описания.
 Открыто: S1–S3 prototypes, canonical hashing, UUID allocation vectors, typed registry/codec, durable storage, domain validation каждого batch child. JSON schema проверяет внешнюю форму и allowlist, не валидность payload каждого child; registry обязан вызвать профильный validator. Баллы остаются 2/3 до evidence и принятия критериев. Следующий проход C — геометрия и строительство.
+
+## Проход C — строительство и геометрия
+Baseline 3c9cd3f9d3e9466796ae90f79a188f470391836c; CI https://github.com/nurgeldiserikbay/house-builder-docs/actions/runs/46356862955 success. Проверены GEOMETRY_ENGINE, STRUCTURE_RULES, BUILDING_ENGINE, GEOMETRY_FIXTURES, world entity и construction command schemas.
+REV-C01: ориентация колец, полигональные инварианты, derived offset отделён от authoritative coordinates.
+REV-C02: reverse host remap, duplicate wall no-op, exact crossing policy.
+REV-C03: floor/overhead slab имеют явную роль и elevation; обновлены обе draft v1 schemas.
+REV-C04: прямоугольная gable roof в локальной системе; reference checker ограничен осевым примером.
+REV-C05: лестницы R7, а не MVP; любой support cycle запрещён, новый fixture STR-T11.
+REV-C06: bootstrap пустого проекта и граница контакта/пролёта vs reachability.
+Открыто: S1 exact predicates, polygon offset/union, triangulation, rounding policy, S4 mesh/collider, R3 support profile, fixture полного bootstrap. Баллы 2/3 сохранены: технические доказательства не получены. Следующий проход D — placement/materials/terrain.
