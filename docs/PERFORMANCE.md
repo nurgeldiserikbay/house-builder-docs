@@ -44,3 +44,6 @@ PERF-T16 nearest-rank frame/preview/commit metric computation verified against g
 PERF-T17 each run independently evaluated; one failing run cannot be hidden by average.
 PERF-T18 quality degradation and low-memory handling preserve domain snapshot.
 PERF-T19 cancelled/stale projection jobs release handles and never publish old colliders.
+
+## PERF-12 Install size and streaming
+Separate compressed store download, installed footprint, verified disk cache, peak temporary download space, resident RAM/GPU and network bytes. S5 validates ASSET_STREAMING; never count disk cache as loaded RAM. Baseline offline core must remain playable. Benchmark cold vs warm catalog/scene, interruption and memory release.

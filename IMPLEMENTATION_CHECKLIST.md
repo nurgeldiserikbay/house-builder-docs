@@ -5,7 +5,7 @@
 - [ ] IMP-02 Module registry/codec + extension proof under IL2CPP.
 - [ ] IMP-03 Durable storage crash/recovery prototype on Android.
 - [ ] IMP-04 Procedural mesh/collider/cutaway/touch prototype.
-- [ ] IMP-05 Asset import, license, sample catalog and device baseline.
+- [ ] IMP-05 Asset import, license, sample catalog, progressive delivery/cache prototype and device baseline.
 - [ ] IMP-06 Gameplay and economy simulation.
 ## R2 — core
 - [ ] IMP-07 Unity project, pinned dependencies, asmdefs, CI.
@@ -31,11 +31,11 @@
 - [ ] IMP-25 Quest, orders, claim dedup.
 - [ ] IMP-26 Tutorial and complete vertical slice.
 ## R5–R6 — release
-- [ ] IMP-27 Outdoor decor and base catalog.
+- [ ] IMP-27 Outdoor decor, offline base catalog and production progressive asset delivery/cache (ASSET-T01–12).
 - [ ] IMP-28 Lighting, photo and visual polish.
 - [ ] IMP-29 Localization and accessible controls.
 - [ ] IMP-30 Device profiling and thermal/soak tests.
-- [ ] IMP-31 Security, privacy, hostile inputs.
+- [ ] IMP-31 Security, privacy, hostile inputs, signed curated asset delivery and revocation.
 - [ ] IMP-32 Migration, crash and compatibility tests.
 - [ ] IMP-33 Extensibility proof EX-T01–08.
 - [ ] IMP-34 Mandatory FR/NFR traceability and E2E.

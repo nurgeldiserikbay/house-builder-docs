@@ -17,7 +17,8 @@
 | OD-13 | Real device benchmark and approved thresholds | Performance | S4/S5/R6 |
 | OD-14 | Streaming parser quotas, release permissions/network, CI dependencies/signing | Security | S3/S5/R6 |
 | OD-15 | Audience, title, distribution markets and privacy policy | Product owner | Before R5/R6 |
-| OD-16 | Monetization, remote signing, account/cloud/social threat models | Product/Security | R9/R10 |
+| OD-16 | Monetization and account/cloud/social threat models | Product/Security | R9/R10 |
+| OD-19 | Signed asset delivery provider, CDN cost, bundle granularity, install/cache budgets and retention | Catalog/Security/Performance | S5/R6 |
 | OD-17 | Future stairs, terrain heights, utility systems and other module payload schemas | Module owners | R7–R10 |
 | OD-18 | Named owners, implementation test evidence and release approval | Product/QA | Before each task/R6 |
 Each decision records alternatives, actual test evidence, chosen option, reviewer and affected ADR/schema/FR. R1 may start with reversible assumptions once implementation workspace exists. No production release while its blocking decisions remain unresolved. Future decisions do not block offline MVP. No real payments or online services in MVP.

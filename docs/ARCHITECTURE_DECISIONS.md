@@ -14,4 +14,5 @@
 | ADR-10 | Офлайн Android-first, онлайн отдельно | Обязательный backend увеличивает стоимость и риск | E2E-07, R6 |
 | ADR-11 | URP, styled 3D, runtime lighting | Статический bake несовместим с постоянной перестройкой | S4/S5, PERF-T15 |
 | ADR-12 | Heightfield для поверхности, подземные объёмы отдельным расширением | Voxel terrain слишком дорог для MVP | LAND-T05/06, R7 |
+| ADR-13 | Offline bootstrap + progressive signed curated asset delivery in MVP | All assets bundled increases install size; mandatory downloads break offline core | S5, ASSET-T01–12, R6 |
 Каждое решение при реализации получает owner, дату, исходные результаты, статус proposed/validated/superseded и ссылку на evidence. Изменение ADR обновляет затронутые требования и миграции.

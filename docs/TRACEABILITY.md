@@ -29,7 +29,7 @@ Reviewed baseline: 7c6fc498f81176d14863d26751e6374dfc94e9d7. M — MVP, L — б
 | FR-24 | L | LAND-T03, LAND-T04, LAND-T05, LAND-T06, LAND-T07, LAND-T08, LAND-T13, LAND-T14, FUT-T04, LAND-T19 | planned | Terrain expansion | R7 |
 | FR-25 | M | CAT-T01, CAT-T02, CAT-T18, CAT-T19 | planned | Catalog | IMP-11/27 |
 | FR-26 | M | CAT-T04, CAT-T05, CAT-T06, CAT-T13, CAT-T16, CAT-T17, CAT-T20 | planned | Catalog | IMP-11/27 |
-| FR-27 | L | CAT-T03, CAT-T07, CAT-T08, CAT-T09 | planned | Remote content | R9 |
+| FR-27 | M | CAT-T03, CAT-T07, CAT-T08, CAT-T09, ASSET-T01, ASSET-T02, ASSET-T03, ASSET-T04, ASSET-T05, ASSET-T06, ASSET-T07, ASSET-T08, ASSET-T09, ASSET-T10, ASSET-T11, ASSET-T12 | planned | Content delivery | IMP-05/27/31 |
 | FR-28 | M | SAVE-T01, SAVE-T02, SAVE-T18, HIST-T06 | planned | Persistence | IMP-12/32 |
 | FR-29 | M | SAVE-T03, SAVE-T04, SAVE-T05, SAVE-T06, SAVE-T07, SAVE-T21, SAVE-T22, SAVE-T23 | planned | Persistence | IMP-12/32 |
 | FR-30 | M | SAVE-T08, SAVE-T09, SAVE-T10, SAVE-T11, SAVE-T12, SAVE-T24, MIG-T05, MIG-T06, MIG-T07 | planned | Persistence | IMP-12/32 |
@@ -59,7 +59,7 @@ FUT-T02: каждый новый функциональный модуль пр�
 FUT-T03: облачные конфликты, права доступа, посещение и конкурентное редактирование имеют независимые тесты до R10.
 FUT-T04: бассейн/выемка рельефа валидируются атомарно, не нарушают опоры и сохраняются; подробные критерии перед R7.
 
-Итого: 47 требований. Это индекс, а не финальный аудит. Future IDs — резерв критериев, не полные тест-кейсы. Проверки CAT удалённой доставки, SEC online и SAVE cloud не блокируют локальный MVP согласно TESTING.
+Итого: 47 требований. Это индекс, а не финальный аудит. Future IDs — резерв критериев, не полные тест-кейсы. Проверки curated remote asset delivery обязательны для MVP; SEC online и SAVE cloud остаются future.
 
 ## Автоматический контроль
  tools/validate_traceability.py сверяет 47 требований, уникальность строк и наличие определений сценариев. Успешный CI подтверждает существование ссылок, не полноту тестового покрытия. Future scenarios остаются проектными.

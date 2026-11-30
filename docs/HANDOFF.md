@@ -14,3 +14,6 @@ Last verified baseline: 20 schemas, 46 schema fixtures, 22 geometry fixtures, 6 
 Нет утверждённых цен, art style, exact Unity version, target device list, measured FPS, production geometry or storage guarantees. Не обещать сроки, не отмечать IMP done без тестов. Новые механики R7–R10 не входят в MVP.
 ## Handoff decision
 Документация достаточна для начала ограниченных исследовательских прототипов после выбора implementation repo; не утверждена для полного production rollout. OPEN_DECISIONS is the consolidated blocking register.
+
+## Scope amendment ADR-13
+Owner requested progressive asset downloads. Curated signed optional visual delivery is now MVP; offline base remains mandatory. See ASSET_STREAMING; revalidate affected gates in S5/R6. Prior audit baseline predates this change.

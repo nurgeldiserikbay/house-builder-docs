@@ -59,3 +59,6 @@ UX-T19 order scene label and balance never display personal wallet as order fund
 UX-T20 project creation failure leaves gallery unchanged.
 UX-T21 photo export permission denied preserves snapshot.
 UX-T22 selection after split resolves committed remap or clears safely.
+
+## UX-14 Asset download controls
+Catalog cards show Ready/Download/Downloading/Paused/Failed, dependency download size and progress. Selection requests verified asset before quote confirmation; no charge for download. Settings: Wi-Fi-only auto prefetch, cache usage, clear unused, download project for offline; explicit cellular override. Missing existing visual asset uses placeholder and safe editing policy from ASSET_STREAMING.

@@ -34,3 +34,6 @@ python tools/validate_security_fixtures.py
 Затем соответствующие C#/Unity тесты в implementation repo. Не выдавать reference checker за production geometry.
 ## Отчёт каждой итерации
 Указать задачу IMP-ID, затронутые файлы, commit/PR, тестовые команды и фактические результаты, риски/блокеры, следующий пункт. Процент реализации считать отдельно от документации. При отсутствии Unity/device/license явно отметить blocked; не подделывать evidence. Не хранить credentials, signing keys или реальные пользовательские сохранения в Git.
+
+## Mandatory progressive content
+Read docs/ASSET_STREAMING.md and ADR-13. Offline bootstrap + curated signed lazy asset download/cache is MVP, not R9. Prototype in IMP-05; production in IMP-27/31. Do not bundle every model or load all catalog assets into RAM. Do not depend on network for base gameplay. No remote executable code.
