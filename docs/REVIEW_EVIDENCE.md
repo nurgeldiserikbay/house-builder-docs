@@ -72,3 +72,12 @@ REV-G04: metric definitions, per-run gates, synthetic percentile and aggregation
 REV-G05: resource ownership, bounded jobs, adaptive quality without domain changes.
 REV-G06: benchmark evidence template; no fabricated device values.
 Открыто: device matrix, Unity UI stack, landscape confirmation, accessibility API, final budgets, visual samples, actual S4/S5/R5/R6 benchmarks. Баллы сохраняются 2/3 до evidence. Следующий проход H — security/testing.
+
+## Проход H — security and testing
+Baseline d0538cca467fc2c995a72ce3c6d053352dd14ad1; CI https://github.com/nurgeldiserikbay/house-builder-docs/actions/runs/46360349847 success.
+REV-H01: provisional bounded import profile, streaming validation and logical asset keys.
+REV-H02: offline APK/privacy boundaries, local deletion, log redaction, CI secret policy.
+REV-H03: 19 synthetic security vectors and docs workflow timeout.
+REV-H04: accountable workstreams and implementation gates for all 47 requirements.
+REV-H05: runtime evidence rules, negative tests and release gates.
+Открыто: measured quotas on low device, runtime streaming parser, real APK permissions/network review, signing/dependency pinning, named owners, real fault/fuzz tests, legal/privacy review before online features. Баллы остаются 2/3 до evidence. Следующий проход I — final cross-document reconciliation and handoff.

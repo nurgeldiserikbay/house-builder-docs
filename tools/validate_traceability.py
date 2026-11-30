@@ -24,3 +24,9 @@ for rid,scope,cell in rows:
         if test not in defined: missing.append((rid,test))
 assert not missing, missing
 print(f"{len(rows)} requirements: all referenced scenario IDs found; semantic coverage and runtime tests not established")
+
+# Ownership and implementation gate columns are required for every requirement.
+owner_rows=re.findall(r"^\|\s*((?:FR|NFR)-\d+)\s*\|\s*[ML]\s*\|[^|]+\|\s*planned\s*\|\s*([^|]+)\|\s*([^|]+)\|",matrix,re.M)
+assert len(owner_rows)==47 and len({r[0] for r in owner_rows})==47
+assert all(r[1].strip() and r[2].strip() for r in owner_rows)
+print("47 workstream and implementation gate assignments checked")
