@@ -14,6 +14,12 @@
     "end": {
       "xMm": "4000",
       "zMm": "0"
-    }
+    },
+    "definitionRef": {
+      "id": "game.base.wall.basic",
+      "version": 1
+    },
+    "thicknessMm": "200",
+    "heightMm": "2800"
   }
 }

@@ -1,0 +1,606 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:house-builder:construction-command:1",
+  "allOf": [
+    {
+      "$ref": "urn:house-builder:command-envelope:1"
+    },
+    {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.construction.build_wall"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "levelId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "start": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "xMm": {
+                      "type": "string",
+                      "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                    },
+                    "zMm": {
+                      "type": "string",
+                      "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                    }
+                  },
+                  "required": [
+                    "xMm",
+                    "zMm"
+                  ]
+                },
+                "end": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "xMm": {
+                      "type": "string",
+                      "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                    },
+                    "zMm": {
+                      "type": "string",
+                      "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                    }
+                  },
+                  "required": [
+                    "xMm",
+                    "zMm"
+                  ]
+                },
+                "definitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "thicknessMm": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                },
+                "heightMm": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                }
+              },
+              "required": [
+                "levelId",
+                "start",
+                "end",
+                "definitionRef",
+                "thicknessMm",
+                "heightMm"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.construction.move_wall_node"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "nodeId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "position": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "xMm": {
+                      "type": "string",
+                      "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                    },
+                    "zMm": {
+                      "type": "string",
+                      "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                    }
+                  },
+                  "required": [
+                    "xMm",
+                    "zMm"
+                  ]
+                }
+              },
+              "required": [
+                "nodeId",
+                "position"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.construction.split_wall"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "wallId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "position": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "xMm": {
+                      "type": "string",
+                      "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                    },
+                    "zMm": {
+                      "type": "string",
+                      "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                    }
+                  },
+                  "required": [
+                    "xMm",
+                    "zMm"
+                  ]
+                }
+              },
+              "required": [
+                "wallId",
+                "position"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.construction.add_opening"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "wallId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "definitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "offsetMm": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                },
+                "widthMm": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                },
+                "sillMm": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                },
+                "heightMm": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                }
+              },
+              "required": [
+                "wallId",
+                "definitionRef",
+                "offsetMm",
+                "widthMm",
+                "sillMm",
+                "heightMm"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.construction.move_opening"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "openingId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "offsetMm": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                }
+              },
+              "required": [
+                "openingId",
+                "offsetMm"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.construction.add_foundation"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "buildingId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "polygon": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "xMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      },
+                      "zMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      }
+                    },
+                    "required": [
+                      "xMm",
+                      "zMm"
+                    ]
+                  },
+                  "minItems": 3,
+                  "maxItems": 4096
+                },
+                "thicknessMm": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                },
+                "elevationMm": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                },
+                "definitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "required": [
+                "buildingId",
+                "polygon",
+                "thicknessMm",
+                "elevationMm",
+                "definitionRef"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.construction.add_slab"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "levelId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "polygon": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "xMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      },
+                      "zMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      }
+                    },
+                    "required": [
+                      "xMm",
+                      "zMm"
+                    ]
+                  },
+                  "minItems": 3,
+                  "maxItems": 4096
+                },
+                "holes": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "xMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        },
+                        "zMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        }
+                      },
+                      "required": [
+                        "xMm",
+                        "zMm"
+                      ]
+                    },
+                    "minItems": 3,
+                    "maxItems": 4096
+                  },
+                  "maxItems": 128
+                },
+                "thicknessMm": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                },
+                "definitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "required": [
+                "levelId",
+                "polygon",
+                "holes",
+                "thicknessMm",
+                "definitionRef"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.construction.add_roof"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "buildingId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "footprint": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "xMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      },
+                      "zMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      }
+                    },
+                    "required": [
+                      "xMm",
+                      "zMm"
+                    ]
+                  },
+                  "minItems": 3,
+                  "maxItems": 4096
+                },
+                "definitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "parameters": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "buildingId",
+                "footprint",
+                "definitionRef",
+                "parameters"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.construction.remove_element"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "entityId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "resolution": {
+                  "enum": [
+                    "reject_dependencies",
+                    "return_objects_to_inventory"
+                  ]
+                }
+              },
+              "required": [
+                "entityId",
+                "resolution"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

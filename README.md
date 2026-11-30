@@ -29,6 +29,8 @@
 - [Архитектурный аудит и риски](docs/ARCHITECTURE_AUDIT.md)
 - [Матрица трассировки требований](docs/TRACEABILITY.md)
 - [Форматы данных](docs/DATA_CONTRACTS.md)
+- [Контракты строительного ядра](docs/CORE_INTERFACES.md)
+- [Геометрические fixtures](fixtures/geometry/)
 - [JSON Schema](schemas/)
 - [Примеры и тестовые данные](fixtures/schema/)
 - [Автоматическая проверка контрактов](tools/validate_contracts.py)

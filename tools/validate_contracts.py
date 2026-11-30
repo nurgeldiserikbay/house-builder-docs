@@ -26,7 +26,7 @@ for path in sorted((ROOT / "schemas").glob("*.schema.json")):
     schemas[schema["$id"]] = schema
 assert len(schemas) >= 8
 registry = Registry().with_resources((key, Resource.from_contents(value)) for key, value in schemas.items())
-mapping = {"world": "world-state", "command": "command-envelope", "pack": "pack-manifest", "save": "save-envelope"}
+mapping = {"world": "world-state", "command": "command-envelope", "pack": "pack-manifest", "save": "save-envelope", "construction": "construction-command"}
 count = 0
 for path in sorted((ROOT / "fixtures/schema").glob("*.json")):
     name = mapping[path.name.split("-")[0].split(".")[0]]
@@ -50,3 +50,19 @@ for path in sorted((ROOT / "fixtures/schema").glob("*.json")):
     count += 1
 assert count >= 7
 print(f"{len(schemas)} schemas, {count} fixtures checked")
+
+# Verify topology fixture structure and independently recompute simple polygon areas.
+geometry = load(ROOT / "fixtures/geometry/topology.v1.json")
+assert geometry["fixtureVersion"] == 1 and geometry["coordinateUnit"] == "mm"
+assert len(geometry["cases"]) == 8
+ids = set()
+for case in geometry["cases"]:
+    assert case["id"] not in ids
+    ids.add(case["id"])
+    vertices = case["vertices"]
+    assert all(len(p) == 2 and all(type(v) is int for v in p) for p in vertices)
+    assert all(0 <= a < len(vertices) and 0 <= b < len(vertices) and a != b for a,b in case["segments"])
+    if "centerlineAreaMm2" in case["expected"]:
+        twice = abs(sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(vertices,vertices[1:]+vertices[:1])))
+        assert twice == 2*int(case["expected"]["centerlineAreaMm2"])
+print("8 geometry fixture structures checked; topology algorithm NOT executed")

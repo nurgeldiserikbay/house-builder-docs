@@ -1,0 +1,24 @@
+{
+  "commandId": "00000000-0000-4000-8000-000000000010",
+  "actorId": "00000000-0000-4000-8000-000000000011",
+  "typeId": "game.construction.build_wall",
+  "payloadVersion": 1,
+  "expectedRevision": "0",
+  "issuedRevision": "0",
+  "payload": {
+    "levelId": "00000000-0000-4000-8000-000000000012",
+    "start": {
+      "xMm": "0",
+      "zMm": "0"
+    },
+    "end": {
+      "xMm": "4000",
+      "zMm": "0"
+    },
+    "definitionRef": {
+      "id": "game.base.wall.basic",
+      "version": 1
+    },
+    "heightMm": "2800"
+  }
+}
