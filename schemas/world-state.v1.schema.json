@@ -411,7 +411,7 @@
     "undoHistory": {
       "type": "array",
       "items": {
-        "type": "object"
+        "$ref": "urn:house-builder:history-entry:1"
       },
       "maxItems": 1000,
       "minItems": 0
@@ -419,7 +419,7 @@
     "redoHistory": {
       "type": "array",
       "items": {
-        "type": "object"
+        "$ref": "urn:house-builder:history-entry:1"
       },
       "maxItems": 1000,
       "minItems": 0

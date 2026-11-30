@@ -24,9 +24,9 @@ for path in sorted((ROOT / "schemas").glob("*.schema.json")):
     Draft202012Validator.check_schema(schema)
     assert schema["$id"] not in schemas, schema["$id"]
     schemas[schema["$id"]] = schema
-assert len(schemas) >= 13
+assert len(schemas) >= 15
 registry = Registry().with_resources((key, Resource.from_contents(value)) for key, value in schemas.items())
-mapping = {"world": "world-state", "command": "command-envelope", "pack": "pack-manifest", "save": "save-envelope", "construction": "construction-command", "gameplay": "gameplay-command", "quote": "economy-quote", "ledger": "ledger-entry", "quest": "quest-state"}
+mapping = {"world": "world-state", "command": "command-envelope", "pack": "pack-manifest", "save": "save-envelope", "construction": "construction-command", "gameplay": "gameplay-command", "quote": "economy-quote", "ledger": "ledger-entry", "quest": "quest-state", "changeset": "change-set", "history": "history-entry"}
 count = 0
 for path in sorted((ROOT / "fixtures/schema").glob("*.json")):
     name = mapping[path.name.split("-")[0].split(".")[0]]
@@ -48,7 +48,7 @@ for path in sorted((ROOT / "fixtures/schema").glob("*.json")):
     else:
         print(f"{path.name}: expected schema result")
     count += 1
-assert count >= 19
+assert count >= 24
 print(f"{len(schemas)} schemas, {count} fixtures checked")
 
 # Verify topology fixture structure and independently recompute simple polygon areas.
@@ -66,3 +66,24 @@ for case in geometry["cases"]:
         twice = abs(sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(vertices,vertices[1:]+vertices[:1])))
         assert twice == 2*int(case["expected"]["centerlineAreaMm2"])
 print("8 geometry fixture structures checked; topology algorithm NOT executed")
+
+# Generated save integrity vectors, independently checked against the envelope and payload.
+from save_integrity_fixtures import vectors
+from jsonschema.exceptions import ValidationError
+save_validator = Draft202012Validator(schemas["urn:house-builder:save-envelope:1"], registry=registry, format_checker=FormatChecker())
+world_validator = Draft202012Validator(schemas["urn:house-builder:world-state:1"], registry=registry)
+for label, envelope, schema_ok, integrity_ok in vectors(load(ROOT / "fixtures/schema/world-empty.valid.json")):
+    assert save_validator.is_valid(envelope) == schema_ok, label
+    ok = False
+    if schema_ok:
+        try:
+            raw = base64.b64decode(envelope["payload"], validate=True)
+            decoded = json.loads(raw.decode("utf-8"), object_pairs_hook=no_duplicates)
+            world_validator.validate(decoded)
+            ok = (len(raw) == int(envelope["payloadLength"])
+                  and hashlib.sha256(raw).hexdigest() == envelope["checksum"]
+                  and all(envelope[k] == decoded[k] for k in ("worldId", "revision", "modeId")))
+        except (ValueError, ValidationError):
+            ok = False
+    assert ok == integrity_ok, label
+    print(f"save integrity vector: {label}: expected result")

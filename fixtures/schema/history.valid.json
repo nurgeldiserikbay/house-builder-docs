@@ -1,0 +1,27 @@
+{
+  "historyEntryId": "00000000-0000-4000-8000-000000000045",
+  "originalCommandId": "00000000-0000-4000-8000-000000000042",
+  "committedRevision": "1",
+  "changeSet": {
+    "changeSetId": "00000000-0000-4000-8000-000000000041",
+    "commandId": "00000000-0000-4000-8000-000000000042",
+    "baseRevision": "0",
+    "changes": [
+      {
+        "scopeId": "00000000-0000-4000-8000-000000000001",
+        "ownerModuleId": "game.construction",
+        "collectionId": "game.world.entities",
+        "recordId": "00000000-0000-4000-8000-000000000043",
+        "before": null,
+        "after": {
+          "entityId": "00000000-0000-4000-8000-000000000043",
+          "kind": "wallNode",
+          "ownerId": "00000000-0000-4000-8000-000000000044",
+          "xMm": "0",
+          "zMm": "0",
+          "components": []
+        }
+      }
+    ]
+  }
+}

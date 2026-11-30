@@ -31,6 +31,7 @@
 - [Форматы данных](docs/DATA_CONTRACTS.md)
 - [Контракты строительного ядра](docs/CORE_INTERFACES.md)
 - [Контракты экономики и игровых действий](docs/GAMEPLAY_CONTRACTS.md)
+- [История и миграции](docs/HISTORY_AND_MIGRATIONS.md)
 - [Геометрические fixtures](fixtures/geometry/)
 - [JSON Schema](schemas/)
 - [Примеры и тестовые данные](fixtures/schema/)
