@@ -17,7 +17,7 @@ Editor: item/catalog/blueprint/material/quest editors, validators, thumbnails.
 ## Модель
 World -> Property -> Land, Building, Landscape; Building -> Levels, StructuralElements, Openings; Rooms, surfaces, meshes and navigation derived from authoritative geometry. EntityId стабилен; DefinitionId отделён от экземпляра. Компоненты: Transform, Placement, Collision, Attachment, Surface, Material, Interaction, Storage, Lighting, Electrical, Water, Growth, Durability, Ownership, Value, Upgrade. Новые типы через registry. Версия каждого сериализуемого компонента.
 ## Команды и события
-Preview строит план изменений без побочных эффектов. Commit проверяет revision, правила, баланс и инвентарь повторно; мир, баланс, история и состояние меняются атомарно. События публикуются после успешного commit. Критические проверки синхронны; проекции обновляются событиями. Undo/redo через обратимые изменения с проверкой зависимостей; исключить дублирование наград и валюты. При ошибке сохраняется прежнее состояние.
+Preview строит план изменений без побочных эффектов. Commit проверяет revision, правила, баланс и инвентарь повторно; мир, баланс, история и состояние меняются атомарно. События публикуются после успешного commit. Критические проверки синхронны; проекции обновляются событиями. Undo/redo через обратимые изменения с проверкой зависимостей; исключить дублирование наград и валюты. При доказанном отказе до durable commit сохраняется прежнее состояние; неизвестный outcome требует recovery, а не предположения об откате.
 ## Контент
 Пакет содержит ID/version/dependencies, schemaVersion, definitions, asset references, locales, hashes. Проверка схемы, ссылок, размеров, коллизий, бюджетов, лицензий. Новые механики поставляются обновлением приложения. Существующие ID не переиспользуются. Недоступный ассет заменяется безопасным placeholder без потери экземпляра.
 ## Сохранения
@@ -30,3 +30,17 @@ Dirty-region rebuild, spatial chunks, LOD, instancing, visibility, async assets,
 Один project root — единица durable commit, включая изолированные order worlds, кошелёк и reward ledger. Межпроектные транзакции не входят в MVP. Синхронные доменные правила строят необходимую топологию/опоры из proposed snapshot до commit; асинхронные mesh/collider/UI projections публикуются после commit с проверкой revision. Нельзя использовать устаревшую визуальную проекцию для проверки целостности. Сбой рендера не отменяет уже сохранённую операцию. Отсутствующий обязательный provider блокирует редактирование зависимой области; если область невозможно определить безопасно, весь проект read-only.
 ## Контроль архитектуры
 Тест добавить новый диван без кода; новый компонент полива без изменений ядра; новый тип лестницы без переписывания сохранений; загрузить старый дом с отсутствующим пакетом; отклонённая транзакция оставляет мир и баланс неизменными. Контракты предварительные, требуют прототипирования.
+
+## Матрица зависимостей сборок
+| Assembly | Допустимые прямые зависимости |
+|---|---|
+| Core.Contracts | BCL |
+| Core.World | Core.Contracts |
+| Core.Application | Core.Contracts, Core.World |
+| Modules.X.Contracts | Core.Contracts |
+| Modules.X.Domain/Application | Core contracts/world/application и явно объявленные Modules.Y.Contracts |
+| Infrastructure | Core и публичные module contracts, platform adapters |
+| Presentation | Core.Contracts, публичные query/tool contracts, Unity adapters |
+| CompositionRoot | concrete implementations для регистрации |
+| Editor/Tests | соответствующие проверяемые сборки; production не зависит от tests/editor |
+Core.World/Application не знают concrete modules. Module X не ссылается на implementation Y; dependency ranges разрешаются до FreezeRegistry. Domain geometry не зависит от Unity mesh или physics API. Runtime registry immutable; смена набора модулей требует контролируемой перезагрузки проекта, не hot reload.

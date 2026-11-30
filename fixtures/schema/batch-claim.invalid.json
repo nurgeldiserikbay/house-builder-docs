@@ -1,0 +1,17 @@
+{
+  "commandId": "00000000-0000-4000-8000-000000000010",
+  "actorId": "00000000-0000-4000-8000-000000000011",
+  "typeId": "game.core.batch",
+  "payloadVersion": 1,
+  "expectedRevision": "0",
+  "issuedRevision": "0",
+  "payload": {
+    "items": [
+      {
+        "typeId": "game.quest.claim",
+        "payloadVersion": 1,
+        "payload": {}
+      }
+    ]
+  }
+}

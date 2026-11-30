@@ -13,10 +13,10 @@ public interface IGameModule {
     void Activate(IModuleContext context);
     void Deactivate();
 }
-public interface ICommandHandler<T> {
+public interface ILegacyCommandHandlerSketch<T> {
     ChangeSet Plan(T command, IReadOnlyWorld world);
 }
-public interface IWorldRule {
+public interface ILegacyWorldRuleSketch {
     RuleResult Validate(IReadOnlyWorld proposed, ChangeSet change);
 }
 public interface IComponentCodec {
@@ -25,7 +25,7 @@ public interface IComponentCodec {
     ComponentEnvelope Migrate(ComponentEnvelope old);
 }
 ```
-Это интерфейсы-кандидаты, не компилируемый API. Контекст даёт read-only queries, command dispatcher, clock, подписки и журнал; не выдаёт произвольную запись в состояние другого модуля. Межмодульные изменения через единую транзакцию с явным владельцем записи. События после commit; повторная команда из подписчика имеет отдельный ID, причинность и защиту от циклов.
+Это ранние интерфейсы-кандидаты, не компилируемый API; для команд и правил использовать ICommandPlanner/IProjectRule из CORE_INTERFACES. Не создавать параллельные реализации legacy sketches. Контекст даёт read-only queries, command dispatcher, clock, подписки и журнал; не выдаёт произвольную запись в состояние другого модуля. Межмодульные изменения через единую транзакцию с явным владельцем записи. События после commit; повторная команда из подписчика имеет отдельный ID, причинность и защиту от циклов.
 ## MOD-05 Компонентная модель
 Definition — неизменяемая конфигурация каталога; Instance — состояние конкретного предмета. Envelope: typeId, schemaVersion, payload. Registry описывает schema, dependencies, conflicts, defaultState, codec, validator, optional simulation system. Компоненты не содержат прямых Unity-ссылок. Поведение системы применяется к набору сущностей с нужными компонентами. Не создавать MonoBehaviour на каждый компонент. Уникальность typeId на сущности; множественные порты/слоты — коллекция внутри компонента со стабильными IDs.
 ## MOD-06 Базовые возможности
@@ -44,3 +44,9 @@ E: новая лестница — GeometryProvider + StructureRule + катал
 MOD-T01 добавление нового контентного предмета без изменений кода; MOD-T02 тестовый модуль полива без изменений Core; MOD-T03 обнаружение циклических зависимостей и дублированных ID; MOD-T04 сохранение неизвестного состояния после отключения модуля; MOD-T05 миграция старой версии компонента; MOD-T06 отмена длительного действия без утечки резервов; MOD-T07 ошибка обработчика без частичного commit; MOD-T08 повторная активация без двойных подписок; MOD-T09 регистрация инструмента в UI; MOD-T10 тест архитектурных зависимостей.
 ## Ограничения
 Не гарантируется возможность добавления любой мыслимой механики без изменения публичного API. Изменения контрактов — через ADR, версии, адаптеры и совместимость. Требуется технический прототип реестра, транзакций и сериализации на целевой Unity/IL2CPP.
+
+## MOD-11 Registry и ownership
+Регистрация staged: сначала валидировать весь dependency graph, затем собрать immutable registry; при ошибке не публиковать частичный набор. Необязательная зависимость отсутствует — capability недоступна; если присутствует и используется, её версия совместима, порядок регистрации учитывает фактические зависимости. Цикл активных зависимостей отклоняется. CollectionDescriptor: ownerModuleId, collectionId, codec, validator, reversibility, schemaVersion. Только владелец предоставляет изменения; coordinator проверяет составной ключ и права записи. Межмодульная команда запрашивает planner contribution владельца, не мутирует его коллекцию напрямую. Activation/Deactivate не изменяет durable world вне команды/миграции. Unknown optional payload сохраняется; определить зависимую область или открыть весь проект read-only.
+MOD-T11 ошибка регистрации оставляет предыдущий immutable registry без частичных типов.
+MOD-T12 попытка записи чужой коллекции без contribution отклоняется.
+MOD-T13 присутствующая optional dependency с несовместимой версией или циклом не активируется.

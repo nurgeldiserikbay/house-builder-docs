@@ -15,3 +15,13 @@ REV-A05: повторяемые заказы разделяют трениров
 REV-A06: зависимости перестройки и сезонные наборы имеют дополнительные проверки.
 ## Решение о баллах
 Все три пакета остаются 2/3: исходная методика требует принятых критериев и evidence, пользовательские решения и технические исследования ещё открыты. Не повышать баллы без закрытия или согласованного изменения методики. Следующий проход B: architecture/world/modules/transactions и schema consistency.
+
+## Проход B — архитектура, world, modules, transactions
+Baseline 60a539799d3e6cfd7558a474e335c2d834afc263; CI https://github.com/nurgeldiserikbay/house-builder-docs/actions/runs/46355864838 success. Review TX, CORE_INTERFACES, ARCHITECTURE, WORLD_MODEL, MODULE_SYSTEM, DATA_CONTRACTS и batch schema.
+- REV-B01: dedup до stale revision, actor/scope binding, explicit no-op.
+- REV-B02: unknown commit outcome отделён от доказанного отказа, recovery before writer.
+- REV-B03: batch envelope, allowlist, один receipt, staging и rollback.
+- REV-B04: ownership/scene boundaries, deterministic ID allocation и split.
+- REV-B05: assembly dependency matrix, atomic registry, owner-controlled changes.
+- REV-B06: устранены конкурирующие интерфейсы planner/rule на уровне проектного описания.
+Открыто: S1–S3 prototypes, canonical hashing, UUID allocation vectors, typed registry/codec, durable storage, domain validation каждого batch child. JSON schema проверяет внешнюю форму и allowlist, не валидность payload каждого child; registry обязан вызвать профильный validator. Баллы остаются 2/3 до evidence и принятия критериев. Следующий проход C — геометрия и строительство.

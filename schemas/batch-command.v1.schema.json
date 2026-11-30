@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:house-builder:batch-command:1",
+  "allOf": [
+    {
+      "$ref": "urn:house-builder:command-envelope:1"
+    },
+    {
+      "type": "object",
+      "required": [
+        "typeId",
+        "payloadVersion",
+        "payload"
+      ],
+      "properties": {
+        "typeId": {
+          "const": "game.core.batch"
+        },
+        "payloadVersion": {
+          "const": 1
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "items"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 128,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "typeId",
+                  "payloadVersion",
+                  "payload"
+                ],
+                "properties": {
+                  "typeId": {
+                    "enum": [
+                      "game.construction.build_wall",
+                      "game.construction.move_wall_node",
+                      "game.construction.split_wall",
+                      "game.construction.add_opening",
+                      "game.construction.move_opening",
+                      "game.construction.add_foundation",
+                      "game.construction.add_slab",
+                      "game.construction.add_roof",
+                      "game.construction.remove_element",
+                      "game.placement.move",
+                      "game.renovation.apply_finish",
+                      "game.renovation.remove_finish"
+                    ]
+                  },
+                  "payloadVersion": {
+                    "const": 1
+                  },
+                  "payload": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

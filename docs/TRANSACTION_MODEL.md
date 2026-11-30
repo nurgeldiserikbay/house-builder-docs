@@ -15,3 +15,22 @@ Input -> normalize -> preview -> structural/placement/economy rules -> confirm -
 TX-T01 недостаток средств; TX-T02 сбой записи; TX-T03 дублирование commandId; TX-T04 конфликт ревизии; TX-T05 undo/redo с валютой; TX-T06 сбой подписчика; TX-T07 batch rollback; TX-T08 потеря питания при сохранении.
 ## Открыто
 Выбор механизма долговечности и размера журнала; политика возвратов, наград и хранения undo между сессиями. Требуется детальная спецификация экономики и persistence.
+
+## TX-09 Нормативный порядок commit
+1. Проверить размер и формат envelope, actor/project scope и canonical command digest. Один writer на project root.
+2. Найти commandId в durable dedup до проверки expectedRevision: известный ID и тот же digest возвращает сохранённый receipt, даже если текущая ревизия выше; другой digest — COMMAND_ID_CONFLICT. Не выдавать receipt другому actor/scope.
+3. Для неизвестного ID проверить dedupFloorRevision <= issuedRevision <= expectedRevision и expectedRevision == currentRevision. Старый ID — COMMAND_EXPIRED, будущая issuedRevision — VALIDATION_FAILED, stale expectedRevision — REVISION_CONFLICT.
+4. Replan на текущем snapshot; сравнить digest preview, quote, предупреждения и policy. Planner не генерирует случайные ID, время или цены из внешних источников. Проверить все доменные правила на proposed state.
+5. Нормализовать change set. Если нет изменений, не повышать revision, не списывать средства, не очищать redo и не публиковать domain events; вернуть NO_CHANGES. No-op не получает durable receipt в MVP и не может при повторе превратиться в изменение на иной revision.
+6. Для изменяющей команды добавить историю, ledger/rewards, dedup receipt и revision в один staged snapshot. Проверить диапазон uint64, исключить overflow.
+7. Durable commit. При доказанном отказе сохранить прежнюю ревизию; при неизвестном результате остановить writer и восстановить marker/snapshot, сверить commandId. Не возвращать STORAGE_FAILED до установления outcome.
+8. Публиковать immutable committed state и события только после durability. Сбой подписчика не отменяет commit; derived projections перестраиваются из snapshot. В MVP события не используются как единственное доказательство выдачи награды.
+## TX-10 Batch
+Batch — одна внешняя команда с одним commandId, expectedRevision, preview/quote и commit receipt. Child items содержат typeId/payloadVersion/payload, не собственные envelope/revision/actor. Планируются последовательно на staging state; итоговые structural invariants проверяются перед commit; промежуточные состояния не видны UI. Локальные preconditions каждого child проверяются при выполнении. В MVP запрещены nested batch, history undo/redo, claim и submit внутри batch; разрешённые операции задаёт registry allowlist. Ни один child не пишет storage и не публикует события. Ошибка любого child или итогового состояния отменяет весь batch.
+## Дополнительные критерии
+TX-T09 replay сохранённого commandId с исходной revision после последующих commit возвращает исходный receipt без новой проводки.
+TX-T10 повтор ID с изменённым actor/type/payload/revision не выполняется.
+TX-T11 неизвестный ID до dedup floor и future issuedRevision отклоняются.
+TX-T12 no-op не повышает revision и не очищает redo.
+TX-T13 неопределённый storage outcome блокирует writer до recovery; после recovery новая команда не дублирует результат.
+TX-T14 batch child failure не оставляет ни одного изменения; nested batch отклоняется.

@@ -24,9 +24,9 @@ for path in sorted((ROOT / "schemas").glob("*.schema.json")):
     Draft202012Validator.check_schema(schema)
     assert schema["$id"] not in schemas, schema["$id"]
     schemas[schema["$id"]] = schema
-assert len(schemas) >= 15
+assert len(schemas) >= 16
 registry = Registry().with_resources((key, Resource.from_contents(value)) for key, value in schemas.items())
-mapping = {"world": "world-state", "command": "command-envelope", "pack": "pack-manifest", "save": "save-envelope", "construction": "construction-command", "gameplay": "gameplay-command", "quote": "economy-quote", "ledger": "ledger-entry", "quest": "quest-state", "changeset": "change-set", "history": "history-entry"}
+mapping = {"world": "world-state", "command": "command-envelope", "pack": "pack-manifest", "save": "save-envelope", "construction": "construction-command", "gameplay": "gameplay-command", "quote": "economy-quote", "ledger": "ledger-entry", "quest": "quest-state", "changeset": "change-set", "history": "history-entry", "batch": "batch-command"}
 count = 0
 for path in sorted((ROOT / "fixtures/schema").glob("*.json")):
     name = mapping[path.name.split("-")[0].split(".")[0]]
@@ -48,7 +48,7 @@ for path in sorted((ROOT / "fixtures/schema").glob("*.json")):
     else:
         print(f"{path.name}: expected schema result")
     count += 1
-assert count >= 24
+assert count >= 28
 print(f"{len(schemas)} schemas, {count} fixtures checked")
 
 # Verify topology fixture structure and independently recompute simple polygon areas.
