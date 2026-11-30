@@ -44,3 +44,12 @@ REV-D03: furniture material slot command; no geometry mutation.
 REV-D04: missing MVP yard commands PaintGround/BuildPath/BuildFence formalized with fixtures.
 REV-D05: heightfield shared sample ownership and negative indices; R7 only.
 Открыто: inventory group codec, extension payload codecs, numerical collision tolerances, region intersection/remap implementation, ground pricing, asset and device measurements. 2/3 сохраняются до evidence. Следующий проход E — catalog/economy.
+
+## Проход E — catalog, economy, quests
+Baseline 121312ccf6259d64ac4485171e87058e9ad223b8; CI https://github.com/nurgeldiserikbay/house-builder-docs/actions/runs/46358573118 success. Reviewed CONTENT_PIPELINE, ECONOMY, GAMEPLAY_CONTRACTS, definition/world/quest schemas.
+REV-E01: wallet accountId and ledger reconciliation, order budget isolation.
+REV-E02: tagged inventory stack/instance/group; acquisition cost prevents free resale loop.
+REV-E03: quest claimed requires rewardClaimId, root unlock collection.
+REV-E04: taxonomy schema and optional variant/price access metadata.
+REV-E05: durable receipt actor/project identity, draft world fixtures synchronized.
+Открыто: price rounding, sell credit preview schema, acquisition component codec, group attachment validator, taxonomy graph checks, full economy simulation S6, asset pipeline S5, ledger checkpoint design. 2/3 сохраняются до evidence. Следующий проход F — saves/migrations.

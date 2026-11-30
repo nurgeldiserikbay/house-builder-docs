@@ -1,0 +1,11 @@
+{
+  "kind": "stack",
+  "entryId": "00000000-0000-4000-8000-000000000080",
+  "definitionRef": {
+    "id": "game.base.chair",
+    "version": 1
+  },
+  "quantity": "2",
+  "state": {},
+  "unitAcquisitionCost": "80"
+}

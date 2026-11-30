@@ -26,3 +26,6 @@ JSON fixtures проверяют транспортную форму; GP-T02–1
 
 ## Двор и мебельная отделка
 Дополнительно ReplaceMaterialSlot, PaintGround, BuildPath, BuildFence: payloads в gameplay-command, правила PL/MAT/LAND. Они не входят автоматически в batch allowlist. Доменный registry проверяет geometry, footprint, surface compatibility и pinned definition. Ground region и path/fence extension payload codecs остаются задачей IMP-27.
+
+## Согласование состояния
+Inventory/wallet/taxonomy schemas и world-state уточнены. Unlocks — отдельная коллекция root, sourceClaimId optional только для стартового grant; scope и entitlement проверяются доменом. Quest-state schema требует rewardClaimId только для claimed. AppliedCommands receipt содержит actorId/projectId; payloadHash означает digest всего canonical envelope, не только payload. Quote остаётся expense-only; Sell credit preview использует отдельный typed result (схема ещё открыта). Acquisition cost в world object хранится в registered economy component, переносится в inventory member; точный codec требуется до IMP-23.

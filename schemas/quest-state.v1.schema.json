@@ -63,5 +63,31 @@
     "cycleId",
     "status",
     "progress"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "claimed"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "rewardClaimId"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "rewardClaimId"
+          ]
+        }
+      }
+    }
   ]
 }

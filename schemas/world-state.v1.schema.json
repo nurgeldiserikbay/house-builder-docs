@@ -69,51 +69,7 @@
         "inventory": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "entryId": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
-              },
-              "definitionRef": {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "type": "string",
-                    "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
-                    "maxLength": 128
-                  },
-                  "version": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 2147483647
-                  }
-                },
-                "required": [
-                  "id",
-                  "version"
-                ]
-              },
-              "instanceId": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
-              },
-              "quantity": {
-                "type": "string",
-                "pattern": "^[1-9][0-9]{0,18}$"
-              },
-              "state": {
-                "type": "object"
-              }
-            },
-            "required": [
-              "entryId",
-              "definitionRef",
-              "quantity",
-              "state"
-            ]
+            "$ref": "urn:house-builder:inventory-entry:1"
           },
           "maxItems": 10000,
           "minItems": 0
@@ -121,23 +77,7 @@
         "wallets": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "currencyId": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
-                "maxLength": 128
-              },
-              "balance": {
-                "type": "string",
-                "pattern": "^(0|[1-9][0-9]{0,19})$"
-              }
-            },
-            "required": [
-              "currencyId",
-              "balance"
-            ]
+            "$ref": "urn:house-builder:wallet:1"
           },
           "maxItems": 64,
           "minItems": 0
@@ -216,51 +156,7 @@
               "inventory": {
                 "type": "array",
                 "items": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "entryId": {
-                      "type": "string",
-                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
-                    },
-                    "definitionRef": {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "properties": {
-                        "id": {
-                          "type": "string",
-                          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
-                          "maxLength": 128
-                        },
-                        "version": {
-                          "type": "integer",
-                          "minimum": 1,
-                          "maximum": 2147483647
-                        }
-                      },
-                      "required": [
-                        "id",
-                        "version"
-                      ]
-                    },
-                    "instanceId": {
-                      "type": "string",
-                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
-                    },
-                    "quantity": {
-                      "type": "string",
-                      "pattern": "^[1-9][0-9]{0,18}$"
-                    },
-                    "state": {
-                      "type": "object"
-                    }
-                  },
-                  "required": [
-                    "entryId",
-                    "definitionRef",
-                    "quantity",
-                    "state"
-                  ]
+                  "$ref": "urn:house-builder:inventory-entry:1"
                 },
                 "maxItems": 10000,
                 "minItems": 0
@@ -268,23 +164,7 @@
               "wallets": {
                 "type": "array",
                 "items": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "currencyId": {
-                      "type": "string",
-                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
-                      "maxLength": 128
-                    },
-                    "balance": {
-                      "type": "string",
-                      "pattern": "^(0|[1-9][0-9]{0,19})$"
-                    }
-                  },
-                  "required": [
-                    "currencyId",
-                    "balance"
-                  ]
+                  "$ref": "urn:house-builder:wallet:1"
                 },
                 "maxItems": 64,
                 "minItems": 0
@@ -351,7 +231,8 @@
           },
           "cycleId": {
             "type": "string",
-            "maxLength": 256
+            "minLength": 1,
+            "maxLength": 128
           }
         },
         "required": [
@@ -388,13 +269,23 @@
           },
           "result": {
             "type": "object"
+          },
+          "actorId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "projectId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
           }
         },
         "required": [
           "commandId",
           "payloadHash",
           "revision",
-          "result"
+          "result",
+          "actorId",
+          "projectId"
         ]
       },
       "maxItems": 10000,
@@ -431,6 +322,29 @@
       },
       "maxItems": 256,
       "minItems": 0
+    },
+    "unlocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "unlockId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+            "maxLength": 128
+          },
+          "sourceClaimId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          }
+        },
+        "required": [
+          "unlockId"
+        ]
+      },
+      "maxItems": 10000,
+      "minItems": 0
     }
   },
   "required": [
@@ -448,6 +362,7 @@
     "ledger",
     "undoHistory",
     "redoHistory",
-    "moduleManifest"
+    "moduleManifest",
+    "unlocks"
   ]
 }

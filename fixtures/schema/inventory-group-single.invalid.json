@@ -1,0 +1,16 @@
+{
+  "kind": "group",
+  "entryId": "00000000-0000-4000-8000-000000000082",
+  "rootInstanceId": "00000000-0000-4000-8000-000000000081",
+  "members": [
+    {
+      "instanceId": "00000000-0000-4000-8000-000000000081",
+      "definitionRef": {
+        "id": "game.base.chair",
+        "version": 1
+      },
+      "state": {},
+      "acquisitionCost": "80"
+    }
+  ]
+}

@@ -85,6 +85,60 @@
         "minLength": 1,
         "maxLength": 64
       }
+    },
+    "styles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "maxItems": 64,
+      "minItems": 0
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "variantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "localizationKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "componentOverrides": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:house-builder:component-envelope:1"
+            },
+            "maxItems": 64,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "variantId",
+          "localizationKey",
+          "componentOverrides"
+        ]
+      },
+      "maxItems": 128,
+      "minItems": 0
+    },
+    "unlockRuleId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+      "maxLength": 128
+    },
+    "entitlementRef": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+      "maxLength": 128
     }
   },
   "required": [

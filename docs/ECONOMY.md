@@ -46,3 +46,12 @@ ECO-T20 reservation cancel/complete без утечки ресурса.
 ## Уточнённые критерии магазина
 ECO-T21: поиск по локализованному имени и тегу, совместное применение фильтров категории/стиля/цены/доступности, сброс фильтров; отсутствующие результаты имеют явное пустое состояние. Смена варианта обновляет размеры, preview и quote; заблокированный вариант не покупается.
 ECO-T22: повторно открыть заказ в тренировочном режиме; личный ledger не меняется. Разрешённый новый оплачиваемый цикл создаёт новый cycleId, а повтор submit/claim одного цикла не платит дважды.
+
+## ECO-11 Сверка кошельков и приобретений
+Wallet.accountId уникален в project root, включая order scenes; ledger.accountId ссылается на него. Баланс и сумма проводок проверяются в диапазоне signed int64, несмотря на более широкую транспортную форму u64. Для MVP журнал не compact до реализации checkpoint schema и доказательства эквивалентности; при достижении лимита безопасный отказ с recovery/export, не потеря проводок. Creative wallets/ledger пусты. Order budget grant поступает только в order account; остаток не перечисляется в личный кошелёк при submit. Все денежные проводки имеют unique entryId и reasonId.
+InventoryEntry tagged union: stack, instance, group. Stack объединяется только при одинаковых pinned definition, variant, state и unitAcquisitionCost. Индивидуальный экземпляр имеет acquisitionCost; group содержит rootInstanceId и members с parent refs. Внутренняя структура — связное дерево, root без parent/attachment, каждый child с parent и attachment; все IDs уникальны и отсутствуют в world. Возврат сохраняет историческую стоимость каждого объекта. Acquisition cost authoritative domain state, UI не задаёт его. Resale не выше actual acquisition cost; free grants имеют 0 resale. Продажа группы отдельная будущая команда, MVP Sell отклоняет group до явного разъединения обычным размещением и возвратом отдельных предметов. Undo компенсирует фактическую проводку, не текущий price rule.
+ECO-T23 wallet IDs и ledger reconciliation между личным и order account.
+ECO-T24 stack разных acquisition costs не объединяется; resale free grant равен нулю.
+ECO-T25 group tree round-trip, duplicate/missing parent rejected.
+ECO-T26 claimed quest имеет существующий claim и unlocks, повтор не начисляет средства.
+ECO-T27 order остаток бюджета не переносится в личный account.

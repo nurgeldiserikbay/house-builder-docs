@@ -69,3 +69,9 @@ CAT-T16 отсутствующая лицензия блокирует публ�
 CAT-T17 попытка внедрить исполняемый код отклонена.
 ## Открыто
 Конкретные JSON Schema, выбор формата подписи и управления ключами, CDN, Addressables update workflow, бюджеты ассетов, лицензирование, CI pipeline. Предлагаемые контракты ещё не проверены в Unity.
+
+## CAT-11 Taxonomy and version resolution
+Taxonomy schema хранит stable categoryId, optional parentId, localizationKey, sortOrder, tags. Уникальность ID, существование родителей и отсутствие циклов проверяет resolver. Сортировка sortOrder, затем ID ordinal; перевод не меняет ID. Definition styles/variants/unlockRuleId/entitlementRef формализованы как optional draft fields; variantId уникален внутри definition; overrides только зарегистрированных компонентов, не обходят collision/geometry validation. EntitlementRef не активирует IAP в MVP. PackManifest schema фиксирует artifact hashes в platformArtifacts и manifest hash в catalogLock; отдельное contentHashes поле пока не входит в транспортный профиль. Remote signing R9. Скрытый товар остаётся разрешимым по pinned ref; разные версии не заменяют друг друга молча. 
+CAT-T18 taxonomy missing parent, duplicate ID and cycle rejected.
+CAT-T19 duplicate variant IDs or unregistered component override rejected.
+CAT-T20 old pinned definition resolves after newer version installed.

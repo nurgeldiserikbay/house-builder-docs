@@ -1,0 +1,12 @@
+{
+  "questInstanceId": "00000000-0000-4000-8000-000000000026",
+  "scopeInstanceId": "00000000-0000-4000-8000-000000000027",
+  "definitionRef": {
+    "id": "game.quest.first_room",
+    "version": 1
+  },
+  "cycleId": "once",
+  "status": "claimed",
+  "progress": {},
+  "rewardClaimId": "00000000-0000-4000-8000-000000000085"
+}
