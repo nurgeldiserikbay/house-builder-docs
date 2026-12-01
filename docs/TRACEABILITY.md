@@ -49,7 +49,7 @@ Reviewed baseline: 7c6fc498f81176d14863d26751e6374dfc94e9d7. M — MVP, L — б
 | NFR-04 | M | CAT-T17, SAVE-T14, SEC-T01, SEC-T02, SEC-T03, SEC-T16, SEC-T17, SEC-T18, SEC-T20, SEC-T09, SEC-T14, SEC-T15, SEC-T21, SEC-T04, SEC-T05, REPO-T04 | planned | Security | IMP-31 |
 | NFR-05 | M | PERF-T01, PERF-T03, PERF-T04, PERF-T11, PERF-T16, PERF-T17, PERF-T18, PERF-T19, PERF-T02, PERF-T05, PERF-T06, PERF-T07, PERF-T08, PERF-T09, PERF-T10, PERF-T13, PERF-T14, PERF-T15 | planned | Performance | IMP-30 |
 | NFR-06 | M | UX-T08, UX-T13, UX-T14, UX-T16, GDD-T10 | planned | Presentation | IMP-29 |
-| NFR-07 | M | DOC-T01, REPO-T01 | planned | QA/release | IMP-34/35 |
+| NFR-07 | M | DOC-T01, REPO-T01, REPO-T06 | planned | QA/release | IMP-34/35 |
 
 ## Дополнительные критерии
 DOC-T01: каждый M FR/NFR имеет владельца, обязательный сценарий, фактический evidence перед релизом; future не выдаётся за passed.

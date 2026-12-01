@@ -15,7 +15,7 @@ Commit 38aeced928143b16e44ab1d5877b853a75ea3114; workflow run 46353063193 succes
 ## Implementation readiness gate (отдельно)
 S1–S6 реально выполнены; Unity/IL2CPP и устройства проверены; durable storage, topology и extension proof подтверждены; выбранные библиотеки и лицензии утверждены. При провале пересмотреть соответствующий ADR. Не выдавать 100% документации за 100% игры.
 ## Открытые решения владельца
-Репозиторий реализации, точная версия Unity, min/target devices, art direction, возрастная аудитория, коммерческая модель, контентный бюджет. До решения допустимы reversible prototypes, но не публикация.
+Min/target devices (Unity 6000.6.8f1, targetSdk 36 выбраны 2026-12-01; minSdk 26 предложен, ADR-18), art direction, возрастная аудитория, коммерческая модель, контентный бюджет. До решения допустимы reversible prototypes, но не публикация.
 
 ## Итог прохода I
 Последняя проверенная база: 7c6fc498f81176d14863d26751e6374dfc94e9d7, CI run 46360673886 success. Текстовый аудит завершён; критерии дизайна ожидают принятия и технического evidence по MASTER_CHECKLIST. См. [HANDOFF](HANDOFF.md) и [OPEN_DECISIONS](OPEN_DECISIONS.md). Допустим переход к R1 после предоставления implementation repo; R1–R6 не объявлены завершёнными. 

@@ -26,5 +26,19 @@ REPO-T03 изменение цены в админке создаёт новую
 REPO-T04 роль editor не может опубликовать или отозвать пакет; все действия попадают в audit log.
 REPO-T05 сборка клиента без доступа к server API проходит offline journey (ASSET-T01).
 
+## REPO-05 Toolchain baseline (ADR-18)
+| Параметр | Значение | Статус |
+|---|---|---|
+| Unity Editor | 6000.6.8f1 | решение владельца 2026-12-01 |
+| Android targetSdkVersion | 36 | решение владельца 2026-12-01 |
+| Android minSdkVersion | 26 (Android 8.0) | предложение; подтвердить владельцу и проверить в S3/S4 |
+| Scripting backend / ABI | IL2CPP, ARM64 only | предложение; проверить в S2 |
+| Graphics API | Vulkan, fallback OpenGL ES 3.x | предложение; проверить в S4/S5 |
+| Pure C# домен | .NET Standard 2.1, C# 9, без UnityEngine | предложение; один исходный код для Unity и внешнего test harness |
+| Внешний test harness | .NET SDK 8 LTS, xUnit | только для pure C# тестов; не заменяет EditMode/PlayMode/device evidence |
+
+Версии пакетов Unity (URP, Addressables, Test Framework) фиксируются в `Packages/packages-lock.json` game-репозитория в IMP-07. Смена версии Unity — через ADR с повторным прогоном S2/S3 и golden fixtures.
+REPO-T06 `ProjectSettings/ProjectVersion.txt` game-репозитория совпадает с REPO-05; CI отклоняет расхождение.
+
 ## Открыто
 OD-20: что именно админка делает в MVP (только контент или ещё цены/заказы), нужен ли server в MVP или хватит генератора статических манифестов; провайдер хостинга/CDN (OD-19).
