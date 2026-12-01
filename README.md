@@ -50,3 +50,4 @@
 Дополнительные проверки: [геометрические эталоны](fixtures/geometry/structures.v1.json), [reference checker](tools/validate_geometry_fixtures.py), [трассировка](tools/validate_traceability.py).
 
 - [Постепенная загрузка ассетов и кэш](docs/ASSET_STREAMING.md)
+- [Репозитории, админка и сервер](docs/REPOSITORIES_AND_ADMIN.md)

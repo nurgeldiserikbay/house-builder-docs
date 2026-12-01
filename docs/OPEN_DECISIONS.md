@@ -2,7 +2,7 @@
 Статус: proposed/blocked pending evidence. Ни один результат прототипа не заявлен.
 | ID | Решение / доказательство | Ответственное направление | Gate |
 |---|---|---|---|
-| OD-01 | Implementation repository and branch policy | Product owner | Before IMP-01 |
+| OD-01 | **Resolved 2026-12-01:** repositories `house-builder-game`, `house-builder-admin`, `house-builder-server` (REPOSITORIES_AND_ADMIN, ADR-14). Branch policy остаётся за владельцем | Product owner | Before IMP-01 |
 | OD-02 | Unity exact version, package lock, IL2CPP and license | Architecture | S2/IMP-07 |
 | OD-03 | Low/target Android devices and OS/GPU support | Product/Performance | S4/S5 |
 | OD-04 | Exact predicates, polygon offsets, triangulation, library/license, rounding and support profile | Construction | S1/R3 |
@@ -18,7 +18,13 @@
 | OD-14 | Streaming parser quotas, release permissions/network, CI dependencies/signing | Security | S3/S5/R6 |
 | OD-15 | Audience, title, distribution markets and privacy policy | Product owner | Before R5/R6 |
 | OD-16 | Monetization and account/cloud/social threat models | Product/Security | R9/R10 |
-| OD-19 | Signed asset delivery provider, CDN cost, bundle granularity, install/cache budgets and retention | Catalog/Security/Performance | S5/R6 |
 | OD-17 | Future stairs, terrain heights, utility systems and other module payload schemas | Module owners | R7–R10 |
 | OD-18 | Named owners, implementation test evidence and release approval | Product/QA | Before each task/R6 |
+| OD-19 | Signed asset delivery provider, CDN cost, bundle granularity, install/cache budgets and retention | Catalog/Security/Performance | S5/R6 |
+| OD-20 | Объём админки и server в MVP: только контент или ещё цены/заказы; нужен ли backend до R10 или статический генератор манифестов | Product owner/Security | Before IMP-27 |
+| OD-21 | **Resolved 2026-12-01:** claim закрывает undo/redo сцены (ADR-15) | Product owner/Economy | Before IMP-23 |
+| OD-22 | **Resolved 2026-12-01:** новый оплачиваемый цикл сразу после submit, счётчик без времени (ADR-16) | Product owner/Economy | Before IMP-25 |
+| OD-23 | **Resolved 2026-12-01:** кошелёк и разблокировки принадлежат проекту (ADR-17) | Product owner | Before IMP-23 |
+| OD-24 | Телеметрия для метрик GDD-09: нет / локальная / opt-in remote; privacy review | Product/Security | Before R5 |
+| OD-25 | Список контента MVP (предметы, материалы, заказы), art direction, UI wireframes, звук | Product/Art | Before R5 (wireframes before IMP-19) |
 Each decision records alternatives, actual test evidence, chosen option, reviewer and affected ADR/schema/FR. R1 may start with reversible assumptions once implementation workspace exists. No production release while its blocking decisions remain unresolved. Future decisions do not block offline MVP. No real payments or online services in MVP.

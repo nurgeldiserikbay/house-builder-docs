@@ -29,7 +29,7 @@ SEC-T02 traversal/absolute paths не записывают вне sandbox.
 SEC-T03 неизвестный typeId не исполняет код.
 SEC-T04 циклические ссылки и переполнение отклонены.
 SEC-T05 повреждённый manifest/hash не активируется.
-SEC-T06 отозванный пакет не активируется повторно (future).
+SEC-T06 отозванный пакет не активируется повторно (MVP для curated asset delivery, ADR-13).
 SEC-T07 повтор reward/purchase не дублирует валюту.
 SEC-T08 creative import не переносит деньги/entitlements.
 SEC-T09 лог не содержит содержимое сохранения и секреты.

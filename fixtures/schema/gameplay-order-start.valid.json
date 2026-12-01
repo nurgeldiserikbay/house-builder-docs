@@ -1,0 +1,15 @@
+{
+  "commandId": "00000000-0000-4000-8000-0000000000a3",
+  "actorId": "00000000-0000-4000-8000-000000000021",
+  "typeId": "game.order.start",
+  "payloadVersion": 1,
+  "expectedRevision": "7",
+  "issuedRevision": "7",
+  "payload": {
+    "orderTemplateRef": {
+      "id": "game.base.order.cozy_bedroom",
+      "version": 1
+    },
+    "mode": "paid"
+  }
+}

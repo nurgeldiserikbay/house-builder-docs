@@ -33,7 +33,7 @@ Baseline: 61293f1e5b7c47f6cdeb2c5c9def61ba4cb0e9bc. Область: VISION, ARCH
 Baseline: 49f63e30f2d4b7f148f56241a1a9ef012c8594c4. Текстовый аудит.
 - AUD-09: FinishAssignment единственный источник отделки; RoomMetadata хранит ссылки.
 - AUD-10: плоский MVP и R7 ландшафт разделены.
-- AUD-11: встроенный контент отделён от удалённой доставки R9.
+- AUD-11: встроенный контент отделён от удалённой доставки R9. **Superseded ADR-13 (2026-11-30):** curated signed visual delivery входит в MVP; R9 — только расширенные gameplay/data packs.
 - AUD-12: ошибка projection после commit не повторяет покупку.
 - AUD-13: stress fixture не является обязательным объёмом MVP.
 - AUD-14: scope тестов разделён; extension proof не требует полной будущей механики.

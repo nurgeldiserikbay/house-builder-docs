@@ -612,6 +612,472 @@
               ]
             }
           }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.construction.set_wall_properties"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "wallId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "thicknessMm": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                },
+                "heightMm": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                },
+                "definitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "required": [
+                "wallId"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "thicknessMm"
+                  ]
+                },
+                {
+                  "required": [
+                    "heightMm"
+                  ]
+                },
+                {
+                  "required": [
+                    "definitionRef"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.construction.update_opening"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "openingId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "widthMm": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                },
+                "heightMm": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                },
+                "sillMm": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,19})$"
+                },
+                "definitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "required": [
+                "openingId"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "widthMm"
+                  ]
+                },
+                {
+                  "required": [
+                    "heightMm"
+                  ]
+                },
+                {
+                  "required": [
+                    "sillMm"
+                  ]
+                },
+                {
+                  "required": [
+                    "definitionRef"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.construction.update_foundation"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "foundationId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "polygon": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "xMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      },
+                      "zMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      }
+                    },
+                    "required": [
+                      "xMm",
+                      "zMm"
+                    ]
+                  },
+                  "minItems": 3,
+                  "maxItems": 4096
+                },
+                "thicknessMm": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                },
+                "elevationMm": {
+                  "type": "string",
+                  "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                },
+                "definitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "required": [
+                "foundationId"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "polygon"
+                  ]
+                },
+                {
+                  "required": [
+                    "thicknessMm"
+                  ]
+                },
+                {
+                  "required": [
+                    "elevationMm"
+                  ]
+                },
+                {
+                  "required": [
+                    "definitionRef"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.construction.update_slab"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "slabId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "polygon": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "xMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      },
+                      "zMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      }
+                    },
+                    "required": [
+                      "xMm",
+                      "zMm"
+                    ]
+                  },
+                  "minItems": 3,
+                  "maxItems": 4096
+                },
+                "holes": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "xMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        },
+                        "zMm": {
+                          "type": "string",
+                          "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                        }
+                      },
+                      "required": [
+                        "xMm",
+                        "zMm"
+                      ]
+                    },
+                    "minItems": 3,
+                    "maxItems": 4096
+                  },
+                  "maxItems": 128
+                },
+                "thicknessMm": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                },
+                "definitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "required": [
+                "slabId"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "polygon"
+                  ]
+                },
+                {
+                  "required": [
+                    "holes"
+                  ]
+                },
+                {
+                  "required": [
+                    "thicknessMm"
+                  ]
+                },
+                {
+                  "required": [
+                    "definitionRef"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.construction.update_roof"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "roofId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "footprint": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "xMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      },
+                      "zMm": {
+                        "type": "string",
+                        "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                      }
+                    },
+                    "required": [
+                      "xMm",
+                      "zMm"
+                    ]
+                  },
+                  "minItems": 3,
+                  "maxItems": 4096
+                },
+                "definitionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "parameters": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "roofId"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "footprint"
+                  ]
+                },
+                {
+                  "required": [
+                    "definitionRef"
+                  ]
+                },
+                {
+                  "required": [
+                    "parameters"
+                  ]
+                }
+              ]
+            }
+          }
         }
       ]
     }
