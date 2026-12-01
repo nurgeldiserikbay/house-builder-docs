@@ -3,8 +3,8 @@
 | ID | Решение / доказательство | Ответственное направление | Gate |
 |---|---|---|---|
 | OD-01 | **Resolved 2026-12-01:** repositories `house-builder-game`, `house-builder-admin`, `house-builder-server` (REPOSITORIES_AND_ADMIN, ADR-14). Branch policy остаётся за владельцем | Product owner | Before IMP-01 |
-| OD-02 | Unity exact version, package lock, IL2CPP and license | Architecture | S2/IMP-07 |
-| OD-03 | Low/target Android devices and OS/GPU support | Product/Performance | S4/S5 |
+| OD-02 | **Partially resolved 2026-12-01:** Unity **6000.6.8f1** выбрана владельцем (ADR-18, REPO-05). Открыто: package lock, проверка IL2CPP/codec в S2, тип лицензии Unity | Architecture | S2/IMP-07 |
+| OD-03 | **Partially resolved 2026-12-01:** Android targetSdk **36** (владелец). Предложение, ждёт подтверждения: minSdk 26 (Android 8.0), только ARM64, Vulkan + OpenGL ES 3.x fallback (ADR-18). Открыто: список low/target устройств, RAM/GPU профили | Product/Performance | S4/S5 |
 | OD-04 | Exact predicates, polygon offsets, triangulation, library/license, rounding and support profile | Construction | S1/R3 |
 | OD-05 | Canonical JSON command digest and deterministic ID golden vectors; registry codecs | Core | S2 |
 | OD-06 | Atomic marker framing, file locks, Android crash injection, save limits | Persistence | S3 |

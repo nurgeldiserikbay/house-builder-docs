@@ -11,7 +11,7 @@ Reviewed baseline: 7c6fc498f81176d14863d26751e6374dfc94e9d7. Verified docs CI: h
 ## Evidence summary
 Last verified baseline: 20 schemas, 46 schema fixtures, 22 geometry fixtures, 6 save integrity vectors, 9 recovery selection cases, 7 metric cases, 19 security vectors; 47 requirements with workstreams and gates. All are docs/reference checks, not C# tests or real device measurements. New handoff commit requires its own CI.
 ## Do not infer
-Нет утверждённых цен, art style, exact Unity version, target device list, measured FPS, production geometry or storage guarantees. Не обещать сроки, не отмечать IMP done без тестов. Новые механики R7–R10 не входят в MVP.
+Нет утверждённых цен, art style, target device list (Unity 6000.6.8f1 и targetSdk 36 выбраны владельцем, minSdk 26 — предложение, ADR-18), measured FPS, production geometry or storage guarantees. Не обещать сроки, не отмечать IMP done без тестов. Новые механики R7–R10 не входят в MVP.
 ## Handoff decision
 Документация достаточна для начала ограниченных исследовательских прототипов после выбора implementation repo; не утверждена для полного production rollout. OPEN_DECISIONS is the consolidated blocking register.
 
