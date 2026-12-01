@@ -1305,6 +1305,276 @@
               ]
             }
           }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.order.start"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "orderTemplateRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "mode": {
+                  "enum": [
+                    "paid",
+                    "training"
+                  ]
+                }
+              },
+              "required": [
+                "orderTemplateRef",
+                "mode"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.order.abandon"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "orderId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                }
+              },
+              "required": [
+                "orderId"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.blueprint.apply"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "blueprintRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "buildingId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "origin": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "xMm": {
+                      "type": "string",
+                      "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                    },
+                    "zMm": {
+                      "type": "string",
+                      "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+                    }
+                  },
+                  "required": [
+                    "xMm",
+                    "zMm"
+                  ]
+                },
+                "rotationQuarterTurns": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                }
+              },
+              "required": [
+                "blueprintRef",
+                "buildingId",
+                "origin",
+                "rotationQuarterTurns"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.inventory.split_stack"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "entryId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "quantity": {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                }
+              },
+              "required": [
+                "entryId",
+                "quantity"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.inventory.merge_stacks"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sourceEntryId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "targetEntryId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                }
+              },
+              "required": [
+                "sourceEntryId",
+                "targetEntryId"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "typeId",
+            "payloadVersion",
+            "payload"
+          ],
+          "properties": {
+            "typeId": {
+              "const": "game.room.set_metadata"
+            },
+            "payloadVersion": {
+              "const": 1
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "roomId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "usageId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+                }
+              },
+              "required": [
+                "roomId"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "label"
+                  ]
+                },
+                {
+                  "required": [
+                    "usageId"
+                  ]
+                }
+              ]
+            }
+          }
         }
       ]
     }

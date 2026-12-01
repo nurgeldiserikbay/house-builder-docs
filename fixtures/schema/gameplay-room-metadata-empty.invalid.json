@@ -1,0 +1,11 @@
+{
+  "commandId": "00000000-0000-4000-8000-0000000000a6",
+  "actorId": "00000000-0000-4000-8000-000000000021",
+  "typeId": "game.room.set_metadata",
+  "payloadVersion": 1,
+  "expectedRevision": "9",
+  "issuedRevision": "9",
+  "payload": {
+    "roomId": "00000000-0000-4000-8000-0000000000b3"
+  }
+}

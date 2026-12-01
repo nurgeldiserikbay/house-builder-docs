@@ -44,3 +44,7 @@ fixtures/geometry/topology.v1.json содержит 8 конкретных вх�
 
 ## Commit outcomes
 CommitResult: Committed(receipt), AlreadyCommitted(receipt), NoChanges, Rejected(diagnostics), Conflict(diagnostics), OutcomeUnknown(recoveryKey). Receipt содержит projectId, commandId, actorId, commandDigest, committedRevision и result payload. StoreResult различает durable success, definite failure, unknown outcome. UI не повторяет покупку с новым ID при OutcomeUnknown. Preview digest включает normalized proposed changes, quote и warnings. Canonical JSON/profile and cross-language digest vectors остаются S2 deliverable; не использовать default ToString/GetHashCode.
+
+## Команды редактирования параметров (v1 дополнение)
+construction-command дополнен: `set_wall_properties` (толщина/высота/definition, хотя бы одно поле), `update_opening` (ширина/высота/подоконник/вариант без переноса на другую стену), `update_foundation` (новый контур, толщина, отметка; основной путь пристройки — расширение контура фундамента), `update_slab`, `update_roof`. Все проходят полный replan: topology, опоры STR-07/08, remap отделки и креплений, quote разницы стоимости. Уменьшение стоимости не создаёт автоматического возврата, кроме undo (ECO-06).
+

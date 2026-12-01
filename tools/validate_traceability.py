@@ -39,3 +39,12 @@ for rid,cell in re.findall(r"^(NFR-\d+):[^\n]*?Проверка: ([^\n]+)",req,r
     assert canonical[rid]==("M",set(re.findall(r"\b[A-Z]+-T\d{2}\b",cell))),rid
 assert len(re.findall(r"^NFR-\d+:[^\n]*?Проверка:",req,re.M))==7
 print("Requirement and traceability scenario sets synchronized")
+
+# Every scenario ID defined in docs must be linked to at least one requirement (no orphan tests).
+all_defined=set()
+for path in docs.glob("*.md"):
+    all_defined.update(re.findall(r"\b([A-Z]{2,5}-T\d{2})\b",path.read_text(encoding="utf-8")))
+referenced={t for _,_,cell in rows for t in re.findall(r"\b[A-Z]+-T\d{2}\b",cell)}
+orphans=sorted(all_defined-referenced)
+assert not orphans, ("scenario IDs not linked to any FR/NFR", orphans)
+print(f"{len(all_defined)} scenario IDs: each linked to at least one requirement")

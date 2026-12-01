@@ -1,0 +1,12 @@
+{
+  "commandId": "00000000-0000-4000-8000-0000000000a1",
+  "actorId": "00000000-0000-4000-8000-000000000021",
+  "typeId": "game.construction.set_wall_properties",
+  "payloadVersion": 1,
+  "expectedRevision": "5",
+  "issuedRevision": "5",
+  "payload": {
+    "wallId": "00000000-0000-4000-8000-0000000000b1",
+    "heightMm": "3000"
+  }
+}

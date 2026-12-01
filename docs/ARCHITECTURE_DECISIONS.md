@@ -15,4 +15,8 @@
 | ADR-11 | URP, styled 3D, runtime lighting | Статический bake несовместим с постоянной перестройкой | S4/S5, PERF-T15 |
 | ADR-12 | Heightfield для поверхности, подземные объёмы отдельным расширением | Voxel terrain слишком дорог для MVP | LAND-T05/06, R7 |
 | ADR-13 | Offline bootstrap + progressive signed curated asset delivery in MVP | All assets bundled increases install size; mandatory downloads break offline core | S5, ASSET-T01–12, R6 |
+| ADR-14 | Четыре репозитория: docs, game (Unity), admin (web), server; админка — data-only авторинг с публикацией через CI и offline-подпись | Монорепо смешивает Unity/LFS/лицензии и веб-деплой; хранение ключа в админке делает её точкой компрометации каталога | REPO-T01–05, OD-20 |
+| ADR-15 | (accepted by owner 2026-12-01, OD-21) RewardClaim является барьером истории: claim очищает undo/redo стеки сцены, где выполнено задание | Возврат при undo после claim даёт награду без затрат; clawback награды требует отрицательных балансов | ECO-T28, ECO-T29 |
+| ADR-16 | (accepted by owner 2026-12-01, OD-22) Повторяемый заказ открывает новый оплачиваемый cycleId сразу после submit предыдущего; номер цикла — монотонный счётчик, не время | Время устройства недоверенное (SAVE-02); ротация усложняет и может создать тупик | ECO-T30, ECO-T31 |
+| ADR-17 | (accepted by owner 2026-12-01, OD-23) Разблокировки и кошелёк Progression принадлежат проекту; общий профиль игрока — позднее миграцией | Общий профиль требует второго durable root и межфайловой атомарности (ADR-04) | ECO-T32 |
 Каждое решение при реализации получает owner, дату, исходные результаты, статус proposed/validated/superseded и ссылку на evidence. Изменение ADR обновляет затронутые требования и миграции.

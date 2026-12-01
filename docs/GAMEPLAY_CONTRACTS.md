@@ -29,3 +29,11 @@ JSON fixtures проверяют транспортную форму; GP-T02–1
 
 ## Согласование состояния
 Inventory/wallet/taxonomy schemas и world-state уточнены. Unlocks — отдельная коллекция root, sourceClaimId optional только для стартового grant; scope и entitlement проверяются доменом. Quest-state schema требует rewardClaimId только для claimed. AppliedCommands receipt содержит actorId/projectId; payloadHash означает digest всего canonical envelope, не только payload. Quote остаётся expense-only; Sell credit preview использует отдельный typed result (схема ещё открыта). Acquisition cost в world object хранится в registered economy component, переносится в inventory member; точный codec требуется до IMP-23.
+
+## Дополнительные команды v1 (закрытие пробелов R1)
+Добавлены в gameplay-command: `game.order.start`, `game.order.abandon` (ECO-13), `game.blueprint.apply` (стартовый blueprint, GDD-10: проверяет полный бюджет и доступность до commit, в Creative бесплатно; payload ссылается на pinned blueprint definition, сам план разворачивается доменом в обычные construction/finish/placement изменения одной транзакцией), `game.inventory.split_stack`, `game.inventory.merge_stacks` (ECO-05, ECO-T10), `game.room.set_metadata` (label/usage, WORLD_MODEL WM-05). Ни одна из них не входит в batch allowlist по умолчанию. Blueprint definition — отдельный kind каталога: подграф мира в локальных координатах без балансов, истории, entitlements и ID (новые ID выводятся из commandId, WM-09); схема blueprint payload — задача IMP-11.
+Создание и удаление проекта не являются командами проекта: bootstrap factory (BUILDING_ENGINE) и lifecycle lock (SAVE-12) работают на уровне gallery. Прогресс tutorial хранится в пользовательских настройках вне project snapshot (GDD-T02), поэтому skip/replay не меняет revision.
+GP-T11 blueprint apply при недостатке средств в Progression отклонён целиком; в Creative применяется без ledger.
+GP-T12 split_stack/merge_stacks сохраняют сумму количества; merge разных acquisition cost отклонён.
+GP-T13 set_metadata несуществующей или устаревшей комнаты отклонён; метка переживает split по WM-05.
+

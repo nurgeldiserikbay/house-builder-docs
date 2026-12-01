@@ -40,4 +40,7 @@
 - [ ] IMP-33 Extensibility proof EX-T01–08.
 - [ ] IMP-34 Mandatory FR/NFR traceability and E2E.
 - [ ] IMP-35 Signed Android release candidate and owner approval.
+## Admin/server (scope по OD-20, ADR-14)
+- [ ] IMP-36 Admin/server skeleton: auth, roles, audit log, staging/production, schema-generated types from pinned docs SHA (REPO-T01, REPO-T04).
+- [ ] IMP-37 Content authoring and publish pipeline: draft -> game CI validation -> approval -> offline signing -> CDN, rollback/revocation (REPO-T02, REPO-T03, REPO-T05).
 Каждый пункт закрывается ссылкой на код, тесты, build SHA и evidence; невозможность теста отмечается blocked, не done. Future modules ведутся отдельными чеклистами после утверждения scope.
