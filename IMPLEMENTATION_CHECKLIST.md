@@ -1,5 +1,5 @@
 # Чеклист программной реализации
-Статус: план; код игры не начат. Не смешивать с MASTER_CHECKLIST документации.
+Статус на 2026-12-06: реализация идёт в `house-builder-game`. IMP-01–04, 06 и 07 в работе: код, тесты и замеры на устройстве есть (`Docs/Decisions/` в game-репозитории, сводка в [docs/OVERVIEW.md](docs/OVERVIEW.md#9-статус-и-что-дальше)), но ни один пункт не закрыт, пока не выполнены все его критерии. IMP-05 не начат. Следующий этап — R2 (IMP-08…12). Не смешивать с MASTER_CHECKLIST документации.
 ## R1 — spikes
 - [ ] IMP-01 Exact topology and polygon fixture prototype.
 - [ ] IMP-02 Module registry/codec + extension proof under IL2CPP.
