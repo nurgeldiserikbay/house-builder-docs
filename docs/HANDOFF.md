@@ -1,4 +1,6 @@
 # House Builder — пакет передачи в реализацию
+> Обзор устройства системы и текущий статус реализации: [OVERVIEW](OVERVIEW.md). Разделы ниже — исторический пакет передачи на момент начала R1.
+
 Reviewed baseline: 7c6fc498f81176d14863d26751e6374dfc94e9d7. Verified docs CI: https://github.com/nurgeldiserikbay/house-builder-docs/actions/runs/46360673886 .
 ## Статус
 Текстовый аудит A–I выполнен; это не утверждение production readiness. 20/20 пакетов специфицированы; строгая исходная шкала MASTER_CHECKLIST сохраняет 40/60 до принятия критериев и evidence. 35 implementation tasks remain planned, 0 completed. 
