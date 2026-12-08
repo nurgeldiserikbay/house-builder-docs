@@ -2,7 +2,7 @@
 
 Этот документ — точка входа. Он объясняет простыми словами, **из чего состоит проект, как части связаны и почему они сделаны именно так**. Подробные правила лежат в профильных документах; здесь на каждое из них есть ссылка. Если обзор и профильный документ расходятся, верен профильный документ (см. приоритет источников в [CLAUDE.md](../CLAUDE.md)).
 
-Состояние на 2026-12-06: R1 (технические прототипы) в основном выполнен в `house-builder-game`, следующий этап — R2 Foundation. Подробнее в разделе [Статус](#9-статус-и-что-дальше).
+Состояние на 2026-12-08: R1 (технические прототипы) в основном выполнен, по R2 Foundation (IMP-08…12) в `house-builder-game` есть pure C# код и тесты для всех пунктов; Unity/устройство для R2 ещё не запускались. Подробнее в разделе [Статус](#9-статус-и-что-дальше).
 
 ## Содержание
 1. [Что за игра и главные ограничения](#1-что-за-игра-и-главные-ограничения)
@@ -220,18 +220,28 @@ flowchart LR
 | IMP-05 / S5 ассеты | Не начат | Нужен Unity Editor на машине владельца и решения OD-09/OD-19 |
 | IMP-06 / S6 экономика | Атомарный кошелёк, ledger, quotes, магазин, заказы, симуляция | Утвердить цены (OD-10) |
 | IMP-07 Unity-проект | Проект, asmdef, EditMode-тесты, IL2CPP APK, BootSmoke 7/7 на устройстве | CI на Unity (нужна лицензия) |
+| IMP-08 модель мира | `ProjectState` поверх данных (неизвестные поля сохраняются побайтно), стабильные ID, детерминированные ID команд (UUIDv5, векторы Python в CI), инварианты мира, индекс, топология уровня | Проверка на устройстве (BootSmoke), решение по дробным rotation/scale в world-entity |
+| IMP-09 команды | `CommandCoordinator` по TX-09: preview без мутаций, повторная проверка при commit, change set, dedup, undo/redo, batch; команды стройки build_wall / remove_element | Остальные команды стройки (R3), события модулей |
+| IMP-10 модули и миграции | Сборка модулей (`ModuleComposition`), миграция компонентов на копии с бэкапом, неизвестные компоненты сохраняются и блокируют правку предмета, более новая версия → только просмотр | Миграции схемы мира, запись `moduleManifest`, MIG-T04/T05 |
+| IMP-11 каталог | Строгие декодеры definition/pack/taxonomy, валидатор (зависимости, конфликты версий, ключи ассетов, лицензии, размер, исполняемый код), точное разрешение закреплённых версий | Признак «скрыт из магазина» (CAT-T10) отсутствует в схеме, подписи и загрузка (IMP-27/31) |
+| IMP-12 сохранение проекта | Репозиторий проекта поверх A/B-сохранений, классификация сбоев, crash-тест на модели ФС; экспорт/импорт с новой идентичностью и типизированным переназначением ID | Журнал и checkpoints для больших миров, проверка на устройстве |
 
-**Следующий этап — R2 Foundation** (IMP-08…12): настоящая модель мира со стабильными ID, координатор команд с атомарными change set и undo, реестр компонентов с миграциями, валидатор каталога, локальное сохранение реального мира. Это pure C#, поэтому идёт в облачном CI; R1-задачи, которым нужны Editor и устройство (S5, ручные проверки S4), продолжаются параллельно на машине владельца. Массовый контент не начинается, пока не закрыт S5.
+**R2 в коде готов, но не закрыт:** весь R2 — pure C# и проверен в облачном CI (252 теста), но ни Unity Editor, ни устройство его ещё не запускали, поэтому пункты чеклиста остаются открытыми. Решения отчётов лежат в `Docs/Decisions/IMP-08…12-*.md` game-репозитория. **Следующий этап — R3 Construction** (IMP-13…19): участок, фундамент и стены через команды, T/X и комнаты, проёмы и перекрытия, крыша, проекция в меши и редактор. Массовый контент не начинается, пока не закрыт S5.
 
-## 10. Код R1 в house-builder-game
+## 10. Код в house-builder-game
 ```
 Assets/HouseBuilder/
   Core/                         asmdef HouseBuilder.Core, без UnityEngine
     Contracts/Data/             DataValue (JSON-дерево, хранит неизвестные поля), CanonicalJson (строгий парсер + SHA-256)
     Contracts/Modules/          ModuleManifest, ModuleRegistry (staged build, циклы, версии), ComponentEnvelope (кодеки и миграции)
     World/Geometry/             ExactMath, WallGraph (нормализация), RoomDetector, PolygonRules, Openings, RoofRules, SupportGraph, SegmentSnap
+    World/Model/                ProjectState и codec мира, EntityId, DeterministicIds, WorldInvariants, WorldIndex, LevelTopology (IMP-08)
+    Application/                CommandCoordinator, ChangeSet, undo/redo, ModuleComposition, ProjectMigration, ProjectRemap (IMP-09/10/12)
+    Catalog/                    CatalogCodec, CatalogBuilder, ContentCatalog (IMP-11)
+  Modules/Construction/Domain/  build_wall, remove_element, правило топологии стен (IMP-09)
   Modules/Economy/Domain/       asmdef без UnityEngine: EconomyState (атомарный Apply, dedup), Pricing, ShopOperations, Orders
-  Infrastructure/Persistence/   asmdef без UnityEngine: SaveEnvelope, CommitMarker, Recovery, SaveStore (A/B + IDurableFiles)
+  Infrastructure/Persistence/   asmdef без UnityEngine: SaveEnvelope, CommitMarker, Recovery, SaveStore (A/B + IDurableFiles),
+                                ProjectRepository (команды → диск, миграции с бэкапом), ProjectTransfer (экспорт/импорт)
   Presentation/Unity/           Unity-адаптеры и dev-режимы
     StartMenu, HbLaunchMode     меню при запуске с иконки; режимы smoke / crash / timing / mesh из intent extras
     BootSmoke                   7 доменных проверок на устройстве под IL2CPP
@@ -241,7 +251,7 @@ Assets/HouseBuilder/
   Tests/EditMode/               smoke-тесты в Unity Test Runner
 Tests/DotNet/                   xUnit-харнесс: компилирует те же исходники Core/Modules/Infrastructure (.NET 8)
 Fixtures/docs/                  зеркало fixtures этого репозитория по закреплённому SHA (docs-pin.json)
-Docs/Decisions/                 отчёты S1–S6 и IMP-07: что сделано, замеры, ограничения
+Docs/Decisions/                 отчёты S1–S6 и IMP-07…12: что сделано, замеры, ограничения
 tools/                          verify_docs_pin.py, генератор векторов canonical JSON, PowerShell-скрипт crash-теста
 ```
 
@@ -250,11 +260,13 @@ tools/                          verify_docs_pin.py, генератор вект�
 - Сохранение зависит от абстракции `IDurableFiles`; в тестах это модель файловой системы с инъекцией сбоев, на устройстве — `FileDurableFiles`.
 - `HbLaunchMode` и `StartMenu` — только для разработки: позволяют скриптам на ПК запускать нужный режим через `adb` и замерять его. Production-поток на них опираться не будет; в R2/R3 их заменит CompositionRoot и настоящий редактор.
 
-Проверки в CI (`.github/workflows/core-tests.yml`): `dotnet test` всего домена (100 тестов, 1 пропущен до решения GEO-T21); зеркало fixtures совпадает с закреплённым SHA docs; версия Unity совпадает с ADR-18; домен не зависит от UnityEngine и ядро не знает модулей; векторы canonical JSON воспроизводятся Python-эталоном.
+Проверки в CI (`.github/workflows/core-tests.yml`): `dotnet test` всего домена (252 теста, 1 пропущен до решения GEO-T21); зеркало fixtures совпадает с закреплённым SHA docs; версия Unity совпадает с ADR-18; домен не зависит от UnityEngine и ядро не знает модулей; векторы canonical JSON воспроизводятся Python-эталоном.
 
-Известные расхождения прототипа со спецификацией (исправляются в R2/R3, не в прототипе):
+Известные расхождения со спецификацией:
 - `MeshProbe` переносит доменную ось Z в Unity без отражения; [WORLD_MODEL WM-03](WORLD_MODEL.md) требует `(x, y, -z)` и смену winding. Исправить при IMP-18 вместе с WM-T09.
-- В прототипе нет `WorldState`, команд и CompositionRoot: геометрия вызывается напрямую из сцены. Это и есть работа R2.
+- Unity-сцена прототипа (`MeshProbe`) ещё вызывает геометрию напрямую, а не через `ProjectState` и `CommandCoordinator` из R2. Подключение — R3 (IMP-18/19).
+- В `world-entity.v1` поворот и масштаб объектов — дробные JSON-числа, а профиль canonical JSON допускает только целые. Нужно решение в docs до R4.
+- В `definition.v1` нет признака «скрыт из магазина», нужного для CAT-T10.
 
 ## 11. Как читать остальную документацию
 | Вопрос | Документ |
